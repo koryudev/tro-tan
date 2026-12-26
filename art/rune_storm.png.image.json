@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "4fc6bf6ec44224b22bb49a077aa97203d9d7f45437f61291056bad404056f7ea",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate storm seal: concentric rings with jagged lightning spokes and small coils. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "7def37f637b2b4a222c2a8b9750ce0ff80df0ceb87feddf3417ec2db6088e657"
+  },
+  "visual_review": "required"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "bb64d39e557a1525234bea151534437d190c9ff7d7e2f87445e141a59afbca7c",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Celestial marble cathedral: white veined marble and dark lapis blue inlay with thin gold lines forming star orbits and a coiled serpentine dragon around the rim, elegant, cracked. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "44d4ec9b17e37fad6c00572e9c6b3503215a9f620b6a59bb9696c6c739494b35"
+  },
+  "visual_review": "required"
+}

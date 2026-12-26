@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "163cc2e37a49d6e99f2931ab0e61b2764f3b56345381e5163126c6aeb9e65ae7",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Backdrop for a character selection stage, straight-on eye-level view: ruined gothic crypt cathedral interior at night, tall broken arches, rows of hooded stone mourner statues in alcoves on left and right, chains, cold blue moonlight fog through a shattered rose window in the centre, small ember braziers near the floor, empty stone floor in the foreground, very dark, cinematic, painterly realistic. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "16:9",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "1faec3ccd28e409ba57ec7a4cf179141a4485eaf0b32e082d2f643d89a4179c1"
+  },
+  "visual_review": "required"
+}

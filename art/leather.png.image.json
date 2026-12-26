@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "cb11ab97482ac0aff222091b3dbf79faa1b9f8d2baa04a3974f3ada9873f6c73",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Seamless tileable dark UI background texture: very dark charred leather and blackened parchment, subtle scratches and soot, very low contrast, almost black brown (#14100e average), flat even lighting. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "13f8816306a228a6ce850a12527a03c2cebeb3372b3a1ae378dedf66b7a5b501"
+  },
+  "visual_review": "required"
+}

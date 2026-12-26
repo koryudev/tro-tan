@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "88e202f5c2a8ef085e2e104941a946b5ca5d6fe193e6d7d061340324747071eb",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate curse seal: an open eye in the centre, ring of finger bones and moth wings, thin circles. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "82e73406ad9808363618ca40c7f875439865edfc02ec5354c8169eee5c191da0"
+  },
+  "visual_review": "required"
+}

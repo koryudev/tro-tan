@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "70be6fde6ba7f74dd30c34949895233cf6089fbbe25af78a4f8b1c8f7d4dc5c8",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Ornamental game HUD ring frame: a circular dark pewter gothic ring made of thorn branches and cast iron, front view, with a small hooded mourning raven statue perched on the outer left side of the ring, the inside of the ring is completely EMPTY and transparent (a perfect circular hole of 62% image width, centred at the image centre), dark aged silver metal, moody rim light, transparent background, no backdrop. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": true,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "has_alpha": true,
+    "sha256": "106a8953e57c0ec32650c891a62eda007708d784a5e72ff006749b1a77df7ffe"
+  },
+  "visual_review": "required"
+}

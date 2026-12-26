@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "d623214df5b0ecc095925d1c61aa9b5e319a5484ec1eeefc4b4c77c7030d801f",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: blood red and iron. Icons in reading order, left to right, top to bottom: 1) greatsword horizontal cleave with dark red arc; 2) boot stomping cracked stone, orange fissure; 3) iron pauldron charging forward with sparks; 4) crossed bleeding slashes in flesh; 5) row of jagged rock spikes erupting forward; 6) glowing ancestral tower shield sigil; 7) blade drinking stream of blood; 8) armored figure crashing down from the sky, shock ring; 9) iron hook on a chain; 10) blood drops raining into a red pool; 11) carved stone obelisk rising from ground; 12) polished steel mirror shield reflecting arrow; 13) spinning greatsword whirlwind of steel; 14) web of glowing cracks in a stone floor; 15) black funeral war banner planted; 16) executioner downward strike splitting skull; 17) three concentric shockwaves on ground; 18) wall of gravestones; 19) blood sigil branded on a heart; 20) colossal stone hammer falling from storm clouds; 21) ring of floating iron shields; 22) corpse bursting into blood spikes; 23) chasm opening in the earth swallowing rocks; 24) iron clad heart in chains; 25) bloody blade dancing between five enemies; 26) avalanche of boulders rolling; 27) tomb made of shields closing on enemy; 28) red eclipse with a giant blade; 29) mountain fist bursting out of the earth; 30) spectral knights with greatswords marching; 31) bleeding heart in iron cage; 32) cracked mountain; 33) tower shield with rivets; 34) crossed greatswords; 35) red eclipse; 36) broken crown. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "43cdfc0d553f1944e894640e07b066aca6ec4541245f6733c632754f7c7bc5b1"
+  },
+  "visual_review": "required"
+}

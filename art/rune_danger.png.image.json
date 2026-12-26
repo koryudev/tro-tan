@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "1e4b6835860fb9bd663c506121b0c878d851193b546255ea262261fee6d1824b",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Simple warning ring: one thick outer ring with inward-pointing triangular thorn teeth, thin second ring, abstract notches, empty centre. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "e9a6ebb8d73af901122ab4f8d1202b6b601993ba731c8e46e1d2fa3a1a98dbb5"
+  },
+  "visual_review": "required"
+}

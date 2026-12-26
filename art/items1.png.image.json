@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "841572356ecfd8743e81c6157a0082368c3cc20c2a27ba3454e59d192c52e474",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy inventory item icons in a PERFECT strict grid of 6 columns by 6 rows of equal square cells with thin pure black gutters, edge to edge. Painterly realistic worn items, centred, on near-black background. Row 1 weapons: iron greatsword; gnarled fire staff with ember; slim frost longsword; twin curved storm blades; heavy crossbow; plague censer mace. Row 2 weapons ornate glowing versions of the same six in the same order. Row 3 helmets: iron visor helm; hooded cowl; winter crown; storm mask; hunter hat; beaked plague mask. Row 4 body armour: plate cuirass; ember robe; frost mail; leather duelist coat; hunter long coat; stitched plague robe. Row 5: iron gauntlets; cloth gloves; leather gloves; iron boots; cloth boots; leather boots. Row 6: buckled belt; chain belt; silver amulet; ember amulet; plain ring; jeweled ring. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "4299f5a98223a86541aaec1b2608cd5843641cc1ef466a3bc6ed9ca8742d9ede"
+  },
+  "visual_review": "required"
+}

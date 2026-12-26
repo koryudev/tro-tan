@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "50571028e40dd4bcaff65d1b7053a230294c75640c7d3aad9fda2f668d110604",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sheet of 4 decals in a strict 2 by 2 grid of equal square cells on a pure white background, pure black ink silhouettes only, orthographic top-down: 1) large blood splatter burst, 2) long directional blood smear with droplets, 3) circular impact crater of branching ground cracks, 4) round scorch mark burst with soft radial streaks. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "521e89f512937ccdd1cbe3fc2eca2076d2d8285da093e0114ac69ec04c6d703b"
+  },
+  "visual_review": "required"
+}

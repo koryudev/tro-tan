@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "1be200eb3196f488f4ec15589d2c86418fabf65532c8475557258460bdea3560",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: sickly green and bone with purple. Icons in reading order, left to right, top to bottom: 1) vial of green plague thrown; 2) skeletal hand rising out of dirt; 3) withered finger casting a dark ray; 4) toxic green cloud; 5) corpse exploding in green pus; 6) cracked bone curse rune; 7) swarm of plague rats running; 8) pale bone spirit; 9) soul stream being drained; 10) plague doctor syringes flying; 11) whirling bones shield; 12) ghost chains binding; 13) infected body bursting with poison; 14) skeleton archers; 15) whispering mouth sigil; 16) chain of infection between people; 17) wall of bones and skulls; 18) black omen eye; 19) geyser of bile; 20) huge flesh golem; 21) souls flying out of bodies; 22) acid rain; 23) skeletons exploding by command; 24) plague mask with glowing eyes; 25) giant centipede queen; 26) ghost cavalry charging; 27) hourglass of life and death; 28) city drowned in green miasma; 29) army of undead rising; 30) name scratched off a gravestone, black flames; 31) poison droplet; 32) skull with candle; 33) cursed eye rune; 34) plague mask; 35) rat; 36) bone hand. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "baaffd777f4293170702c869ad9788f9e6c96ce46b5bb220e2b895f8d839ada3"
+  },
+  "visual_review": "required"
+}

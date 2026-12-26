@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "29f652115c73ba97343004ea3b7de4a9c35032e1d4bcf0f744c07bc8e80fd0e0",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Obsidian throne hall: black volcanic glass hexagonal slabs with a carved burning crown sigil and concentric chains, thin glowing orange lava seams between slabs. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "6d4a31eaffe5fbd70731960feaa30ffffe1b910f48b9fa0ddf0875ce1a00aa98"
+  },
+  "visual_review": "required"
+}

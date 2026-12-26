@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "0699e6080d0edc1192697615b727b3ec6aee5fd268885c42d230970c3f110d37",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate occult ritual circle: thick braided rope ring, thorn filigree, invented abstract glyph marks, seven small candles around the rim. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "c055723368701e3aeb6d09be56a8244ab656e6da8e9173bfd8a5c38f1fa508ac"
+  },
+  "visual_review": "required"
+}

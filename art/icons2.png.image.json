@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "17672fe4f5e0bb92c78d7180e8a90f3fb39c7ea66641f0e6495f38c13f0b1700",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: pale icy blue and white. Icons in reading order, left to right, top to bottom: 1) icy longsword thrust; 2) dash leaving snow trail; 3) cone of freezing breath; 4) crystal ice spear flying; 5) two crescent ice slashes; 6) expanding ring of frost; 7) ring of crystal spikes; 8) flying crescent wave of ice; 9) dark snow cloud raining flakes; 10) frozen body shattering; 11) five sword stabs forming a flower; 12) armor of frost; 13) cage of ice bars; 14) three ghostly ice copies of a swordsman; 15) hailstones falling; 16) forest of mirror ice crystals; 17) white whirling sword dance; 18) spirit wolf of snow; 19) waterfall of icicles; 20) crescent moon ice blade in sky; 21) blizzard vortex; 22) ice coffin with figure within; 23) clock face made of swords; 24) frozen eye of the storm; 25) avalanche wave; 26) ring of floating ice swords; 27) pale frozen skull rune; 28) crown of giant ice thorns; 29) single colossal frozen sword strike; 30) endless winter night sky aurora; 31) ice crystal cluster; 32) slim longsword; 33) snow whirl; 34) frozen tear; 35) snow owl; 36) cracked mirror. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "640d7400816fb2523eb4c3481c835075b4a7af1e955033e479c5397b56d25683"
+  },
+  "visual_review": "required"
+}

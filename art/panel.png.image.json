@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "35a683d4e1150ca8f1f9d75f4be9fd09d88de21481732bc59ba4acc8920f3044",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Square ornamental UI window frame, front view, flat: thin dark iron border with gothic thorn filigree in the four corners and tiny ember-red gems at the middle of each side, border thickness about 6% of the width, straight uniform edges suitable for 9-slice scaling, centre completely EMPTY and transparent, transparent background. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": true,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "has_alpha": true,
+    "sha256": "b371d8988bf1588001fbc7a015def0562c99d75e07bf8fc6ed63bcb305c69fd4"
+  },
+  "visual_review": "required"
+}

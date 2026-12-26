@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "6ecdf535cc397ba621a5edb8879f763b3a435011549e169c0a8e31061f48a7ff",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Sunken sun temple: central hammered gold boss with long radiating golden rays inlaid in jade-green tiles, ring of small carved dog heads and scarabs, sandstone outer ring, worn and sandy. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "9bf2ede4e28d8e4f26544fa0702988d3462161fd0cbf874eb8b5499d8627aad7"
+  },
+  "visual_review": "required"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "83dc01f98bc4c4f1c193c6cfa2c7fca9d1a374091149a3638ce15067664ca366",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Old village square: worn cobblestones and flagstones with a carved simple lantern and wheat-wreath emblem in the centre, moss and mud in the joints, wet dark stone. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "11792baa04a392669b126b2212a90b38d96d3462b1d4e07ca3f7d18290ac0fe1"
+  },
+  "visual_review": "required"
+}

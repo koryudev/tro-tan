@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "3862ca1d615d0c99355bcde8cbc17602c8b2e8e2286593f12f631995d9fb54c0",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Game logo lettering that reads exactly \"TRO TÀN\" (two words, the A has a grave accent) in ornate gothic blackened-steel capitals, cracked with glowing orange embers inside the cracks, ash flaking off the right side, single line, centred, transparent background, no backdrop. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": true,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "has_alpha": true,
+    "sha256": "c975b9852d2f2a50369e185acb206f9a458743f02a4c2dc4eb9953d64c524485"
+  },
+  "visual_review": "required"
+}

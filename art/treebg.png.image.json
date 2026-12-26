@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "718f3a8235196ff49c2a1259de85220c96c81ee579c20205fe1570ab7ce1aaef",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Very dark atmospheric background for a game talent screen: the inside of a colossal hollow burnt tree seen from below, charred bark ribs curling in a spiral toward a faint ember glow in the exact centre, drifting ash, near-black, low contrast, subtle teal and rust tones, painterly. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "16:9",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "b260258f9fa84f5aeb805073761b0d74179b577ba4723ded71be294d0ea4e4a8"
+  },
+  "visual_review": "required"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "cd7073cbfeb00418986ed035ed1225b8d5db796e86b7c9eaaeee04c78c1a8772",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: orange fire and black ash. Icons in reading order, left to right, top to bottom: 1) glowing ember bolt with smoke trail; 2) pool of burning lava on ground; 3) ring of ash and sparks around a figure; 4) fan of five small fireballs; 5) line of lava crack running forward; 6) figure dissolving into smoke and embers; 7) huge slow roaring fireball; 8) fountain of lava droplets; 9) three wisp flames circling; 10) white-hot beam of fire; 11) meteor with long flame tail; 12) cloak made of embers; 13) swarm of homing fire sparks; 14) tall wall of flames; 15) burning skull detonating; 16) many small meteors falling; 17) fire tornado; 18) burning heart sacrificing life; 19) phoenix made of ash and fire flying; 20) volcano crater erupting; 21) fire idol statue with burning eyes; 22) two fireballs spiraling around each other; 23) sea of burning coals with glowing cracks; 24) red ritual circle with flames at points; 25) spear made of sunlight; 26) river of lava flowing with waves; 27) burning ghosts flying outward; 28) miniature sun floating; 29) huge explosion mushroom of fire over ruins; 30) figure reborn from ashes with fire wings; 31) burning ember seed; 32) lava drop; 33) burning ghost face; 34) sun disk; 35) candle trio; 36) ash phoenix feather. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "4be3073b26f434d44d7fe56dff507a92340b3c947d41d417719315275fcafb75"
+  },
+  "visual_review": "required"
+}

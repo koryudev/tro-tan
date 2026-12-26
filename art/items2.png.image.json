@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "448d9258b8cc7c8e9e92c252fb6e836bce572345ff5a8acf35de4af179f3ebad",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy icons in a PERFECT strict grid of 6 columns by 6 rows of equal square cells with thin pure black gutters, edge to edge, painterly, glowing cut gemstones and small objects centred on near-black background. Rows 1 to 4 are 24 different cut support gems, each with a distinct silhouette and colour and a small engraved motif inside: three arrows; chain; piercing needle; fork; echo rings; expanding circle; hourglass; explosion; fang with blood; flame; snowflake; lightning; poison drop; skull; totem; trap jaws; boomerang; compass; hammer; feather; shield; eye; crown; spiral. Row 5: rough uncut crystal; pile of ash dust; ember shard; gold coins; red health flask; blue mana flask. Row 6: backpack; character silhouette helmet; open grimoire; spiral ember tree; folded map; gear. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "90128a46b1508ab2e109b8cbb7210100ee3a1318a5b0d6c3b9ab4093a948211a"
+  },
+  "visual_review": "required"
+}

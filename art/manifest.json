@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "art/icons0.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: blood red and iron. Icons in reading order, left to right, top to bottom: 1) greatsword horizontal cleave with dark red arc; 2) boot stomping cracked stone, orange fissure; 3) iron pauldron charging forward with sparks; 4) crossed bleeding slashes in flesh; 5) row of jagged rock spikes erupting forward; 6) glowing ancestral tower shield sigil; 7) blade drinking stream of blood; 8) armored figure crashing down from the sky, shock ring; 9) iron hook on a chain; 10) blood drops raining into a red pool; 11) carved stone obelisk rising from ground; 12) polished steel mirror shield reflecting arrow; 13) spinning greatsword whirlwind of steel; 14) web of glowing cracks in a stone floor; 15) black funeral war banner planted; 16) executioner downward strike splitting skull; 17) three concentric shockwaves on ground; 18) wall of gravestones; 19) blood sigil branded on a heart; 20) colossal stone hammer falling from storm clouds; 21) ring of floating iron shields; 22) corpse bursting into blood spikes; 23) chasm opening in the earth swallowing rocks; 24) iron clad heart in chains; 25) bloody blade dancing between five enemies; 26) avalanche of boulders rolling; 27) tomb made of shields closing on enemy; 28) red eclipse with a giant blade; 29) mountain fist bursting out of the earth; 30) spectral knights with greatswords marching; 31) bleeding heart in iron cage; 32) cracked mountain; 33) tower shield with rivets; 34) crossed greatswords; 35) red eclipse; 36) broken crown. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/icons1.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: orange fire and black ash. Icons in reading order, left to right, top to bottom: 1) glowing ember bolt with smoke trail; 2) pool of burning lava on ground; 3) ring of ash and sparks around a figure; 4) fan of five small fireballs; 5) line of lava crack running forward; 6) figure dissolving into smoke and embers; 7) huge slow roaring fireball; 8) fountain of lava droplets; 9) three wisp flames circling; 10) white-hot beam of fire; 11) meteor with long flame tail; 12) cloak made of embers; 13) swarm of homing fire sparks; 14) tall wall of flames; 15) burning skull detonating; 16) many small meteors falling; 17) fire tornado; 18) burning heart sacrificing life; 19) phoenix made of ash and fire flying; 20) volcano crater erupting; 21) fire idol statue with burning eyes; 22) two fireballs spiraling around each other; 23) sea of burning coals with glowing cracks; 24) red ritual circle with flames at points; 25) spear made of sunlight; 26) river of lava flowing with waves; 27) burning ghosts flying outward; 28) miniature sun floating; 29) huge explosion mushroom of fire over ruins; 30) figure reborn from ashes with fire wings; 31) burning ember seed; 32) lava drop; 33) burning ghost face; 34) sun disk; 35) candle trio; 36) ash phoenix feather. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/icons2.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: pale icy blue and white. Icons in reading order, left to right, top to bottom: 1) icy longsword thrust; 2) dash leaving snow trail; 3) cone of freezing breath; 4) crystal ice spear flying; 5) two crescent ice slashes; 6) expanding ring of frost; 7) ring of crystal spikes; 8) flying crescent wave of ice; 9) dark snow cloud raining flakes; 10) frozen body shattering; 11) five sword stabs forming a flower; 12) armor of frost; 13) cage of ice bars; 14) three ghostly ice copies of a swordsman; 15) hailstones falling; 16) forest of mirror ice crystals; 17) white whirling sword dance; 18) spirit wolf of snow; 19) waterfall of icicles; 20) crescent moon ice blade in sky; 21) blizzard vortex; 22) ice coffin with figure within; 23) clock face made of swords; 24) frozen eye of the storm; 25) avalanche wave; 26) ring of floating ice swords; 27) pale frozen skull rune; 28) crown of giant ice thorns; 29) single colossal frozen sword strike; 30) endless winter night sky aurora; 31) ice crystal cluster; 32) slim longsword; 33) snow whirl; 34) frozen tear; 35) snow owl; 36) cracked mirror. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/icons3.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: electric violet-blue and pale cyan. Icons in reading order, left to right, top to bottom: 1) whip of lightning; 2) wind dash with blue streaks; 3) crackling ball lightning; 4) lightning bolt striking ground; 5) twin curved blades with wind; 6) magnet pulling iron debris; 7) forking lightning; 8) pale tornado; 9) iron lightning rod pillar; 10) web of lightning across enemies; 11) boot stepping on cloud with thunder; 12) electric ring shield; 13) body overcharged with electricity; 14) vertical wind blade cutting air; 15) three electric orbs in triangle; 16) spear of lightning; 17) afterimages of running swordsman; 18) reversed magnetic poles exploding outward; 19) shocked heart overloading; 20) raging wind spiral around swordsman; 21) magnetic mines on ground; 22) many lightning strikes in rain; 23) invisible figure outline; 24) plasma beam; 25) lightning eastern dragon; 26) eye of a storm from above; 27) cage of electric arcs; 28) giant pillar of lightning; 29) thousand steps blur of blades; 30) black magnetic singularity with sparks; 31) branching lightning; 32) wind spiral; 33) horseshoe magnet with sparks; 34) storm eye; 35) metal ring; 36) thunder drum. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/icons4.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: dark steel, amber and night teal. Icons in reading order, left to right, top to bottom: 1) iron crossbow bolt; 2) steel jaw trap; 3) hunter leaping backwards into shadow; 4) fan of arrows; 5) oil flask bursting into fire; 6) shadow throwing knives; 7) heavy bolt piercing plate armor; 8) barbed wire snare; 9) hunter mark glowing on prey; 10) arrow ricocheting between skulls; 11) nail bomb with fuse; 12) smoke bomb cloud; 13) rain of arrows; 14) mechanical ballista turret; 15) murder of crows; 16) rapid fire bolts stream; 17) spike pit; 18) hunter merging with night, glowing eyes; 19) explosive arrow with sparks; 20) hand pulling many trip wires; 21) assassin appearing behind target; 22) giant bolt shaped as dragon; 23) three ballistas in formation; 24) ghost lanterns leading souls; 25) storm of arrows circling hunter; 26) steel net thrown; 27) blood moon and silhouettes; 28) single perfect silver shot; 29) field full of mines; 30) night swallowing the world, countless eyes; 31) crossbow; 32) bear trap; 33) crescent moon and hood; 34) raven; 35) arrow quiver; 36) one glowing eye. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/icons5.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: sickly green and bone with purple. Icons in reading order, left to right, top to bottom: 1) vial of green plague thrown; 2) skeletal hand rising out of dirt; 3) withered finger casting a dark ray; 4) toxic green cloud; 5) corpse exploding in green pus; 6) cracked bone curse rune; 7) swarm of plague rats running; 8) pale bone spirit; 9) soul stream being drained; 10) plague doctor syringes flying; 11) whirling bones shield; 12) ghost chains binding; 13) infected body bursting with poison; 14) skeleton archers; 15) whispering mouth sigil; 16) chain of infection between people; 17) wall of bones and skulls; 18) black omen eye; 19) geyser of bile; 20) huge flesh golem; 21) souls flying out of bodies; 22) acid rain; 23) skeletons exploding by command; 24) plague mask with glowing eyes; 25) giant centipede queen; 26) ghost cavalry charging; 27) hourglass of life and death; 28) city drowned in green miasma; 29) army of undead rising; 30) name scratched off a gravestone, black flames; 31) poison droplet; 32) skull with candle; 33) cursed eye rune; 34) plague mask; 35) rat; 36) bone hand. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/title.png",
+   "aspect_ratio": "16:9",
+   "prompt": "Cinematic key art for a dark gothic fantasy game. A dead black sun like a cooled ember hangs in an ash-filled sky, thin ring of orange fire around it. Below, a lone small hooded wanderer seen from behind carries a glowing iron lantern-brazier along a ruined causeway lined by broken gothic arches and dead trees, toward five distant burning towers. Falling ash and embers, volumetric fog, deep teal-black shadows with orange ember light, painterly realistic, high detail. Large calm dark sky area in the upper centre left empty for a logo. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/logo.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Game logo lettering that reads exactly \"TRO TÀN\" (two words, the A has a grave accent) in ornate gothic blackened-steel capitals, cracked with glowing orange embers inside the cracks, ash flaking off the right side, single line, centred, transparent background, no backdrop. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+   "alpha": true
+  },
+  {
+   "output": "art/orbframe.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Ornamental game HUD ring frame: a circular dark pewter gothic ring made of thorn branches and cast iron, front view, with a small hooded mourning raven statue perched on the outer left side of the ring, the inside of the ring is completely EMPTY and transparent (a perfect circular hole of 62% image width, centred at the image centre), dark aged silver metal, moody rim light, transparent background, no backdrop. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+   "alpha": true
+  },
+  {
+   "output": "art/panel.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Square ornamental UI window frame, front view, flat: thin dark iron border with gothic thorn filigree in the four corners and tiny ember-red gems at the middle of each side, border thickness about 6% of the width, straight uniform edges suitable for 9-slice scaling, centre completely EMPTY and transparent, transparent background. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+   "alpha": true
+  },
+  {
+   "output": "art/leather.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Seamless tileable dark UI background texture: very dark charred leather and blackened parchment, subtle scratches and soot, very low contrast, almost black brown (#14100e average), flat even lighting. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_frost.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Frozen fortress court: slate-blue stone slabs inlaid with pale silver metal lines forming an eight-pointed compass of swords and concentric rings, frost and ice in the cracks. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_sun.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Sunken sun temple: central hammered gold boss with long radiating golden rays inlaid in jade-green tiles, ring of small carved dog heads and scarabs, sandstone outer ring, worn and sandy. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_sky.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Celestial marble cathedral: white veined marble and dark lapis blue inlay with thin gold lines forming star orbits and a coiled serpentine dragon around the rim, elegant, cracked. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_flesh.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Horrific organic floor: circular mouth-like arrangement of dark red sinew, veins and muscle ridges spiralling to the centre, rings of small ivory teeth and bone plates, wet. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_king.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Obsidian throne hall: black volcanic glass hexagonal slabs with a carved burning crown sigil and concentric chains, thin glowing orange lava seams between slabs. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/floor_town.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Perfectly orthographic top-down texture photo of a single huge circular floor medallion, exactly centred, the circle touches all four image edges, corners outside the circle are pure black. Even flat neutral lighting, no perspective, no cast shadows, realistic weathered PBR albedo, highly detailed. Old village square: worn cobblestones and flagstones with a carved simple lantern and wheat-wreath emblem in the centre, moss and mud in the joints, wet dark stone. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/rune_ritual.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate occult ritual circle: thick braided rope ring, thorn filigree, invented abstract glyph marks, seven small candles around the rim. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/rune_frost.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate snow-crystal mandala with sword blades as spokes and concentric thin rings. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/rune_storm.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate storm seal: concentric rings with jagged lightning spokes and small coils. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/rune_curse.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate curse seal: an open eye in the centre, ring of finger bones and moth wings, thin circles. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/rune_danger.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Simple warning ring: one thick outer ring with inward-pointing triangular thorn teeth, thin second ring, abstract notches, empty centre. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/decals.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sheet of 4 decals in a strict 2 by 2 grid of equal square cells on a pure white background, pure black ink silhouettes only, orthographic top-down: 1) large blood splatter burst, 2) long directional blood smear with droplets, 3) circular impact crater of branching ground cracks, 4) round scorch mark burst with soft radial streaks. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/items1.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy inventory item icons in a PERFECT strict grid of 6 columns by 6 rows of equal square cells with thin pure black gutters, edge to edge. Painterly realistic worn items, centred, on near-black background. Row 1 weapons: iron greatsword; gnarled fire staff with ember; slim frost longsword; twin curved storm blades; heavy crossbow; plague censer mace. Row 2 weapons ornate glowing versions of the same six in the same order. Row 3 helmets: iron visor helm; hooded cowl; winter crown; storm mask; hunter hat; beaked plague mask. Row 4 body armour: plate cuirass; ember robe; frost mail; leather duelist coat; hunter long coat; stitched plague robe. Row 5: iron gauntlets; cloth gloves; leather gloves; iron boots; cloth boots; leather boots. Row 6: buckled belt; chain belt; silver amulet; ember amulet; plain ring; jeweled ring. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/items2.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Sprite sheet of 36 dark fantasy icons in a PERFECT strict grid of 6 columns by 6 rows of equal square cells with thin pure black gutters, edge to edge, painterly, glowing cut gemstones and small objects centred on near-black background. Rows 1 to 4 are 24 different cut support gems, each with a distinct silhouette and colour and a small engraved motif inside: three arrows; chain; piercing needle; fork; echo rings; expanding circle; hourglass; explosion; fang with blood; flame; snowflake; lightning; poison drop; skull; totem; trap jaws; boomerang; compass; hammer; feather; shield; eye; crown; spiral. Row 5: rough uncut crystal; pile of ash dust; ember shard; gold coins; red health flask; blue mana flask. Row 6: backpack; character silhouette helmet; open grimoire; spiral ember tree; folded map; gear. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/treebg.png",
+   "aspect_ratio": "16:9",
+   "prompt": "Very dark atmospheric background for a game talent screen: the inside of a colossal hollow burnt tree seen from below, charred bark ribs curling in a spiral toward a faint ember glow in the exact centre, drifting ash, near-black, low contrast, subtle teal and rust tones, painterly. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  },
+  {
+   "output": "art/hall.png",
+   "aspect_ratio": "16:9",
+   "prompt": "Backdrop for a character selection stage, straight-on eye-level view: ruined gothic crypt cathedral interior at night, tall broken arches, rows of hooded stone mourner statues in alcoves on left and right, chains, cold blue moonlight fog through a shattered rose window in the centre, small ember braziers near the floor, empty stone floor in the foreground, very dark, cinematic, painterly realistic. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "eaeb359faf2a4ddfcf8a27da5b63afa9ea6903eed9e6782ad17352f97e29509f",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Cinematic key art for a dark gothic fantasy game. A dead black sun like a cooled ember hangs in an ash-filled sky, thin ring of orange fire around it. Below, a lone small hooded wanderer seen from behind carries a glowing iron lantern-brazier along a ruined causeway lined by broken gothic arches and dead trees, toward five distant burning towers. Falling ash and embers, volumetric fog, deep teal-black shadows with orange ember light, painterly realistic, high detail. Large calm dark sky area in the upper centre left empty for a logo. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "16:9",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "0d10fda0e1bf3028a5d556469bdef4fadc31d8ea853f75289db795ddfa5330d6"
+  },
+  "visual_review": "required"
+}

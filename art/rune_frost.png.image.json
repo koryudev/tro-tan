@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "eecdc51e65dc9a966bd38c650b57098ee7bb0fdd0a764db6d867d67caca0c1e8",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Flat 2D emblem exactly centred on a pure black (#000000) background, pure white and grey glowing line art only, orthographic, no perspective, circle nearly touches the image edges, crisp engraved lines with slight glow. Elaborate snow-crystal mandala with sword blades as spokes and concentric thin rings. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "a5d764acfc8a34f8dd3382eda23268a7cf576273afdc31ff485091f975bd3f4f"
+  },
+  "visual_review": "required"
+}

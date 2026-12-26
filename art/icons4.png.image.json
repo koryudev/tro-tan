@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "570ebb4a7dbb2db36c62a6325fbb473dacfc0ed0477662d7839bc2ba4970ffb3",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: dark steel, amber and night teal. Icons in reading order, left to right, top to bottom: 1) iron crossbow bolt; 2) steel jaw trap; 3) hunter leaping backwards into shadow; 4) fan of arrows; 5) oil flask bursting into fire; 6) shadow throwing knives; 7) heavy bolt piercing plate armor; 8) barbed wire snare; 9) hunter mark glowing on prey; 10) arrow ricocheting between skulls; 11) nail bomb with fuse; 12) smoke bomb cloud; 13) rain of arrows; 14) mechanical ballista turret; 15) murder of crows; 16) rapid fire bolts stream; 17) spike pit; 18) hunter merging with night, glowing eyes; 19) explosive arrow with sparks; 20) hand pulling many trip wires; 21) assassin appearing behind target; 22) giant bolt shaped as dragon; 23) three ballistas in formation; 24) ghost lanterns leading souls; 25) storm of arrows circling hunter; 26) steel net thrown; 27) blood moon and silhouettes; 28) single perfect silver shot; 29) field full of mines; 30) night swallowing the world, countless eyes; 31) crossbow; 32) bear trap; 33) crescent moon and hood; 34) raven; 35) arrow quiver; 36) one glowing eye. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "902bf6188e4981e2414aa8f7a164822672cc6de317448bc823d510ff63deb55f"
+  },
+  "visual_review": "required"
+}

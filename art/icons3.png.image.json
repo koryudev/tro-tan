@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "bf4b9591ec57c87034a59c7ee1da9db58752a4a5e35f37432e678d3b30180fda",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Sprite sheet of 36 dark fantasy action-RPG skill icons arranged in a PERFECT strict grid of 6 columns by 6 rows, every cell exactly the same square size, thin pure black gutters between cells, cells fill the entire image edge to edge, no outer margin. Each icon is a painterly, high contrast, dramatic oil-painted emblem with one clear glowing subject centred on a near-black background, readable at 48 pixels. Overall palette: electric violet-blue and pale cyan. Icons in reading order, left to right, top to bottom: 1) whip of lightning; 2) wind dash with blue streaks; 3) crackling ball lightning; 4) lightning bolt striking ground; 5) twin curved blades with wind; 6) magnet pulling iron debris; 7) forking lightning; 8) pale tornado; 9) iron lightning rod pillar; 10) web of lightning across enemies; 11) boot stepping on cloud with thunder; 12) electric ring shield; 13) body overcharged with electricity; 14) vertical wind blade cutting air; 15) three electric orbs in triangle; 16) spear of lightning; 17) afterimages of running swordsman; 18) reversed magnetic poles exploding outward; 19) shocked heart overloading; 20) raging wind spiral around swordsman; 21) magnetic mines on ground; 22) many lightning strikes in rain; 23) invisible figure outline; 24) plasma beam; 25) lightning eastern dragon; 26) eye of a storm from above; 27) cage of electric arcs; 28) giant pillar of lightning; 29) thousand steps blur of blades; 30) black magnetic singularity with sparks; 31) branching lightning; 32) wind spiral; 33) horseshoe magnet with sparks; 34) storm eye; 35) metal ring; 36) thunder drum. Fully original design, not based on any existing game or franchise. No text, no letters, no watermark.",
+    "aspect_ratio": "1:1",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "52efbc490c93c5587c8c80659591dcfe9f3f0511499e332afe302c845b8dec2a"
+  },
+  "visual_review": "required"
+}
