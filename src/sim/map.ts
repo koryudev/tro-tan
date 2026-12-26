@@ -7,7 +7,7 @@ export interface Room { x: number; y: number; r: number; w: number; h: number; a
 export interface Prop { k: string; x: number; y: number; rot: number; s: number; r: number }
 export interface Pack { id: number; room: number; x: number; y: number; foes: string[]; elite: number; mode: 'idle' | 'rise' | 'gate'; lvl: number; trig: number }
 export interface MapEvent { id: number; kind: 'shrine' | 'bell' | 'chest' | 'thief' | 'rift' | 'npc' | 'portal' | 'waystone'; x: number; y: number; sub: number; room: number }
-export interface Layout { style: Style; zone: number; seed: number; cell: number; gw: number; gh: number; ox: number; oy: number; walk: Uint8Array; sdf: Float32Array; rooms: Room[]; links: { a: number; b: number; w: number; pts: [number, number][] }[]; packs: Pack[]; props: Prop[]; events: MapEvent[]; start: [number, number]; arena: { x: number; y: number; r: number; ang: number } | null }
+export interface Layout { style: Style; zone: number; seed: number; cell: number; gw: number; gh: number; ox: number; oy: number; walk: Uint8Array; sdf: Float32Array; /** SDF nền, chưa trừ vật cản */ bsdf: Float32Array; rooms: Room[]; links: { a: number; b: number; w: number; pts: [number, number][] }[]; packs: Pack[]; props: Prop[]; events: MapEvent[]; start: [number, number]; arena: { x: number; y: number; r: number; ang: number } | null }
 
 function edt(src: Uint8Array, w: number, h: number, want: number): Float32Array {
   const INF = 1e8, n = Math.max(w, h), f = new Float64Array(n), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), out = new Float64Array(w * h);
@@ -17,6 +17,8 @@ function edt(src: Uint8Array, w: number, h: number, want: number): Float32Array 
   return Float32Array.from(out, Math.sqrt);
 }
 export function sdfOf(walk: Uint8Array, w: number, h: number, cell: number) { const a = edt(walk, w, h, 0), b = edt(walk, w, h, 1), o = new Float32Array(w * h); for (let i = 0; i < o.length; i++) o[i] = (walk[i] ? a[i] - .5 : -(b[i] - .5)) * cell; return o; }
+/** Làm mượt để mép không răng cưa. */
+function smooth(s: Float32Array, w: number, h: number, n = 3) { let a = s.slice(), b = new Float32Array(a.length); for (let k = 0; k < n; k++) { b.set(a); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; b[i] = a[i] * .25 + (a[i - 1] + a[i + 1] + a[i - w] + a[i + w]) * .125 + (a[i - w - 1] + a[i - w + 1] + a[i + w - 1] + a[i + w + 1]) * .0625; } [a, b] = [b, a]; } return a; }
 /** Khoảng cách tới mép, dương khi ở trong vùng đi được. */
 export function sdfAt(L: Layout, x: number, y: number) {
   const gx = clamp((x - L.ox) / L.cell - .5, 0, L.gw - 1.001), gy = clamp((y - L.oy) / L.cell - .5, 0, L.gh - 1.001), ix = Math.floor(gx), iy = Math.floor(gy), fx = gx - ix, fy = gy - iy, i = iy * L.gw + ix, s = L.sdf;
@@ -53,7 +55,7 @@ export function makeLayout(zone: number, seed: number): Layout {
     let prev = 0;
     for (let i = 0; i <= n; i++) {
       const boss = i === n, r = boss ? 19 : rng.range(C.r[0], C.r[1]), P = rooms[prev]; const gap = i === 0 && zone === 1 ? 20 : rng.range(C.gap[0], C.gap[1]) + (boss ? 5 : 0); let best: Room | null = null, bh = head;
-      for (let t = 0; t < 40; t++) { const a = head + rng.range(-1, 1) * (t < 20 ? .75 : 1.5), D = P.r + r + gap; const R = mk(P.x + Math.cos(a) * D, P.y + Math.sin(a) * D, r, a, boss ? 'boss' : 'fight', boss ? 'circle' : undefined, Math.round(lerp(Z.lvl[0], Z.lvl[1], Math.min(1, i / (n - .5))))); if (rooms.every((q) => Math.hypot(q.x - R.x, q.y - R.y) > q.r + R.r + 5)) { best = R; bh = a; break; } if (!best) { best = R; bh = a; } }
+      for (let t = 0; t < 40; t++) { const a = boss && t < 20 ? -Math.PI / 2 + rng.range(-.8, .8) : head + rng.range(-1, 1) * (t < 20 ? .75 : 1.5), D = P.r + r + gap; const R = mk(P.x + Math.cos(a) * D, P.y + Math.sin(a) * D, r, a, boss ? 'boss' : 'fight', boss ? 'circle' : undefined, Math.round(lerp(Z.lvl[0], Z.lvl[1], Math.min(1, i / (n - .5))))); if (rooms.every((q) => Math.hypot(q.x - R.x, q.y - R.y) > q.r + R.r + 5)) { best = R; bh = a; break; } if (!best) { best = R; bh = a; } }
       rooms.push(best!); const id = rooms.length - 1; links.push({ a: prev, b: id, w: boss ? C.lw + .8 : C.lw, pts: [] }); head = bh + rng.range(-.25, .25); prev = id;
       if (boss) arena = { x: best!.x, y: best!.y, r: 18.2, ang: bh };
     }
@@ -72,7 +74,8 @@ export function makeLayout(zone: number, seed: number): Layout {
     if (bend) for (const [px, py] of l.pts) paint((x, y) => Math.hypot(x - px, y - py) < l.w / 2, px - l.w, py - l.w, px + l.w, py + l.w);
     else { const ux = (B.x - A.x) / d, uy = (B.y - A.y) / d; paint((x, y) => { const q = (x - A.x) * ux + (y - A.y) * uy; return q > 0 && q < d && Math.abs((x - A.x) * nx + (y - A.y) * ny) < l.w / 2; }, Math.min(A.x, B.x) - l.w, Math.min(A.y, B.y) - l.w, Math.max(A.x, B.x) + l.w, Math.max(A.y, B.y) + l.w); }
   }
-  const L: Layout = { style: Z.style, zone, seed, cell, gw, gh, ox: x0, oy: y0, walk, sdf: sdfOf(walk, gw, gh, cell), rooms, links, packs, props, events, start: [0, 0], arena };
+  const L: Layout = { style: Z.style, zone, seed, cell, gw, gh, ox: x0, oy: y0, walk, sdf: sdfOf(walk, gw, gh, cell), bsdf: new Float32Array(0), rooms, links, packs, props, events, start: [0, 0], arena };
+  L.bsdf = smooth(L.sdf, gw, gh);
   // vật cản: tránh lối đi giữa các phòng
   const onPath = (x: number, y: number, m: number) => links.some((l) => l.pts.some(([a, b]) => Math.hypot(a - x, b - y) < m));
   const put = (k: string, x: number, y: number, rot: number, s: number, r: number) => { props.push({ k, x, y, rot, s, r }); };
@@ -91,7 +94,7 @@ export function makeLayout(zone: number, seed: number): Layout {
   // cổng ở đầu hành lang
   for (const l of links) { const A = rooms[l.a], B = rooms[l.b]; if (B.kind === 'fight' && l.a > 0 || B.kind === 'boss') { const N = l.pts.length, k = B.kind === 'boss' ? l.pts.findIndex(([x, y]) => Math.hypot(x - B.x, y - B.y) < B.r + 1.5) : l.pts.findIndex(([x, y]) => !inRoom(A, x, y) && Math.hypot(x - A.x, y - A.y) > A.r * .8); if (k > 0 && k < N) { const [x, y] = l.pts[k], a = Math.atan2(B.y - A.y, B.x - A.x); put('gate', x, y, a, l.w, 0); for (const s of [-1, 1]) put('gatepost', x - Math.sin(a) * s * (l.w / 2 + .1), y + Math.cos(a) * s * (l.w / 2 + .1), a, 1, .7); } } }
   for (const p of props) if (p.r) paint((x, y) => Math.hypot(x - p.x, y - p.y) < p.r, p.x - 2, p.y - 2, p.x + 2, p.y + 2, 0);
-  L.sdf = sdfOf(walk, gw, gh, cell);
+  { const q = sdfOf(walk, gw, gh, cell); for (let i = 0; i < q.length; i++) q[i] = Math.min(q[i], L.bsdf[i]); L.sdf = smooth(q, gw, gh, 1); }
   // quái và sự kiện
   if (Z.style !== 'town') {
     let pid = 0; const free = (R: Room, m = .7): [number, number] => { for (let t = 0; t < 40; t++) { const a = rng.range(0, TAU), d = Math.sqrt(rng.next()) * R.r * m, x = R.x + Math.cos(a) * d, y = R.y + Math.sin(a) * d; if (sdfAt(L, x, y) > 1.2) return [x, y]; } return [R.x, R.y]; };
@@ -113,5 +116,5 @@ export function makeLayout(zone: number, seed: number): Layout {
 /** Sân thử tròn: dùng cho xem trước kỹ năng và kiểm thử. */
 export function makeArena(r = 16, style: Style = 'frost'): Layout {
   const cell = .5, n = Math.ceil((r + 4) * 2 / cell), walk = new Uint8Array(n * n), o = -(r + 4); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) if (Math.hypot(o + (i + .5) * cell, o + (j + .5) * cell) < r) walk[j * n + i] = 1;
-  return { style, zone: 1, seed: 1, cell, gw: n, gh: n, ox: o, oy: o, walk, sdf: sdfOf(walk, n, n, cell), rooms: [{ x: 0, y: 0, r, w: r * 2, h: r * 2, ang: 0, shape: 'circle', kind: 'boss', lvl: 1 }], links: [], packs: [], props: [], events: [], start: [0, 0], arena: null };
+  const sdf = sdfOf(walk, n, n, cell); return { style, zone: 1, seed: 1, cell, gw: n, gh: n, ox: o, oy: o, walk, sdf, bsdf: smooth(sdf, n, n), rooms: [{ x: 0, y: 0, r, w: r * 2, h: r * 2, ang: 0, shape: 'circle', kind: 'boss', lvl: 1 }], links: [], packs: [], props: [], events: [], start: [0, 0], arena: null };
 }

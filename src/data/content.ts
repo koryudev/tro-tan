@@ -107,7 +107,7 @@ export const ENEMIES: Record<string, EnemyDef> = Object.fromEntries(([
   E({ id: 'o_lich', name: 'Cận Thần Cháy', model: 'lich', hp: 2.4, dmg: 1.4, speed: 2.5, xp: 3, scale: 1.12, ai: 'ranged', elem: 'shadow', atk: [{ k: 'proj', range: 11, wind: .6, cd: 2.2, m: .8, n: 5, ang: 50, sp: 10, v: 'skull', e: 'shadow' }, { k: 'circle', range: 12, wind: 1, cd: 4, m: 1.6, n: 2, r: 2.4, v: 'fire', e: 'fire' }, { k: 'summon', range: 12, wind: .8, cd: 11, m: 0, kind: 'o_imp', n: 2 }], pack: 1, w: .8 }),
   E({ id: 'thief', name: 'Kẻ Trộm Mộ', model: 'ghoul', hp: 4, dmg: .1, speed: 6.4, xp: 4, ai: 'flee', atk: [], tint: [1.4, 1.1, .5], glow: [.25, .16, 0], pack: 1, w: 0 }),
   // Trùm
-  E({ id: 'b_frost', name: 'Bàng Nham', model: 'golem', hp: 34, dmg: 1.8, speed: 2.2, r: 1.9, scale: 3, xp: 40, elem: 'cold', ai: 'boss', death: 'ice', glow: [.05, .25, .5], atk: [
+  E({ id: 'b_frost', name: 'Bàng Nham', model: 'golem', hp: 34, dmg: 1.8, speed: 2.2, r: 1.9, scale: 3, xp: 40, elem: 'cold', ai: 'boss', death: 'ice', tint: [1.7, 1.75, 1.8], glow: [.05, .25, .5], atk: [
     { k: 'swing', range: 5.5, wind: .8, cd: 2.2, m: 1.2, ang: 120 }, { k: 'circle', range: 7, wind: 1.1, cd: 5, m: 1.7, r: 5.5, v: 'crystal', e: 'cold', anim: 'slam' },
     { k: 'lanes', range: 30, wind: 1.2, cd: 9, m: 1.5, n: 5, w: 1.9, gap: 4, len: 30, v: 'crystal', e: 'cold' }, { k: 'chase', range: 30, wind: .85, cd: 8, m: 1.3, n: 5, r: 2.6, v: 'hail', e: 'cold', phase: 1 },
     { k: 'ring', range: 30, wind: 1.5, cd: 12, m: 1.8, r: 13, w: 5, v: 'crystal', e: 'cold', phase: 1 }, { k: 'summon', range: 30, wind: 1, cd: 18, m: 0, kind: 'f_skel', n: 5, phase: 1 }, { k: 'cross', range: 30, wind: 1.1, cd: 9, m: 1.6, n: 4, w: 2.4, len: 18, v: 'crystal', e: 'cold', phase: 2 }] }),

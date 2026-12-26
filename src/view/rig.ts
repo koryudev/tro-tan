@@ -1,5 +1,6 @@
 // Khung xương + chuyển động: retarget clip Mesh2Motion lên mô hình Mint, vẽ gộp bằng instancing, xương nằm trong một texture.
 import * as THREE from 'three';
+import { tex } from './mats.ts';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
@@ -160,11 +161,11 @@ export const rigTime = { value: 0 };
 
 const SKIN_PARS = /* glsl */ `
 uniform sampler2D uBones; attribute vec4 iFx; attribute vec4 iTint; attribute vec4 iGlow; attribute vec4 skinIndex; attribute vec4 skinWeight;
-varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj;
+varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj; varying vec3 vObN; varying float vDet;
 mat4 rigBone(float b){ int r=int(iFx.x+.5), c=int(b+.5)*3; vec4 a0=texelFetch(uBones,ivec2(c,r),0),a1=texelFetch(uBones,ivec2(c+1,r),0),a2=texelFetch(uBones,ivec2(c+2,r),0);
  return mat4(a0.x,a1.x,a2.x,0., a0.y,a1.y,a2.y,0., a0.z,a1.z,a2.z,0., a0.w,a1.w,a2.w,1.); }
 `;
-const SKIN_MAT = `mat4 sk = skinWeight.x*rigBone(skinIndex.x)+skinWeight.y*rigBone(skinIndex.y)+skinWeight.z*rigBone(skinIndex.z)+skinWeight.w*rigBone(skinIndex.w); vFx=iFx; vTintC=iTint.rgb; vGlowC=iGlow; vObj=position;`;
+const SKIN_MAT = `mat4 sk = skinWeight.x*rigBone(skinIndex.x)+skinWeight.y*rigBone(skinIndex.y)+skinWeight.z*rigBone(skinIndex.z)+skinWeight.w*rigBone(skinIndex.w); vFx=iFx; vTintC=iTint.rgb; vGlowC=iGlow; vObj=position; vDet=iTint.w; vObN=vec3(0.,1.,0.);`;
 const NOISE = /* glsl */ `
 float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -179,22 +180,25 @@ export class ActorBatch {
     for (const a of [this.fx, this.tint, this.glow]) a.setUsage(THREE.DynamicDrawUsage);
     g.setAttribute('iFx', this.fx); g.setAttribute('iTint', this.tint); g.setAttribute('iGlow', this.glow);
     const mat = model.mat.clone(); mat.side = THREE.FrontSide; mat.envMapIntensity = .8;
-    const hook = (s: any) => { s.uniforms.uBones = { value: boneTex }; s.uniforms.uTime = rigTime; };
+    const hook = (s: any) => { s.uniforms.tDn = { value: tex('tex/dark_rock_02_n.webp', false) }; s.uniforms.tDc = { value: tex('tex/dark_rock_02_c.webp') }; s.uniforms.uBones = { value: boneTex }; s.uniforms.uTime = rigTime; };
     mat.onBeforeCompile = (s) => {
       hook(s);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SKIN_PARS)
-        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${SKIN_MAT}\nobjectNormal = mat3(sk)*objectNormal;\n#ifdef USE_TANGENT\nobjectTangent = mat3(sk)*objectTangent;\n#endif`)
+        .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${SKIN_MAT}\nvObN=objectNormal; objectNormal = mat3(sk)*objectNormal;\n#ifdef USE_TANGENT\nobjectTangent = mat3(sk)*objectTangent;\n#endif`)
         .replace('#include <begin_vertex>', 'vec3 transformed = (sk*vec4(position,1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uTime; varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj;\n${NOISE}`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uTime; uniform sampler2D tDn,tDc; varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj; varying vec3 vObN; varying float vDet; vec3 gDw; vec2 gDp;\n${NOISE}`)
         .replace('#include <map_fragment>', `#include <map_fragment>
           diffuseColor.rgb *= vTintC; float dn=0.;
+          if(vDet>.01){ vec3 n0=normalize(vObN); gDw=pow(abs(n0),vec3(4.)); gDw/=gDw.x+gDw.y+gDw.z; vec3 P=vObj*2.1; vec3 dc=texture2D(tDc,P.zy).rgb*gDw.x+texture2D(tDc,P.xz).rgb*gDw.y+texture2D(tDc,P.xy).rgb*gDw.z; float dl=dot(dc,vec3(.33)); diffuseColor.rgb*=mix(1.,clamp(.55+dl*4.,.5,2.4),vDet); }
           if(vFx.w>0.){ dn = n3(vObj*vec3(26.,18.,26.))*.6+n3(vObj*70.)*.25+(1.-vObj.y)*.15; if(dn<vFx.w) discard; }
           if(vFx.z>0.){ float ic=n3(vObj*22.); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.38,.62,.82),vec3(.85,.95,1.),ic*ic), vFx.z*.82); }`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = mix(max(roughnessFactor,.28), .12, vFx.z);`)
         .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\nmetalnessFactor = min(metalnessFactor,.75)*(1.-vFx.z);`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          if(vDet>.01){ vec3 P=vObj*2.1; vec2 q=(texture2D(tDn,P.zy).xy-.5)*gDw.x+(texture2D(tDn,P.xz).xy-.5)*gDw.y+(texture2D(tDn,P.xy).xy-.5)*gDw.z; vec3 T=normalize(cross(normal,vec3(.03,1.,.01))+1e-4),B=cross(normal,T); normal=normalize(normal+(T*q.x+B*q.y)*1.9*vDet); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          { vec3 vd=normalize(vViewPosition); float fr=pow(1.-clamp(dot(vd,normal),0.,1.),2.6); totalEmissiveRadiance += vGlowC.rgb*(fr*vGlowC.a + .12*vGlowC.a);
-            totalEmissiveRadiance += vec3(1.,.93,.82)*vFx.y*(.35+fr)*1.6; totalEmissiveRadiance += vec3(.2,.5,.8)*vFx.z*fr*.9;
+          { vec3 vd=normalize(vViewPosition); float fr=pow(1.-clamp(dot(vd,normal),0.,1.),3.); float upn=.3+.7*smoothstep(-.3,.8,dot(normal,normalize((viewMatrix*vec4(-.5,.7,-.55,0.)).xyz))); totalEmissiveRadiance += vGlowC.rgb*vGlowC.a*(fr*upn + .035);
+            totalEmissiveRadiance += vec3(1.,.93,.82)*vFx.y*(.16+fr)*1.5; totalEmissiveRadiance += vec3(.2,.5,.8)*vFx.z*fr*.9;
             if(vFx.w>0.) totalEmissiveRadiance += vec3(4.,1.1,.18)*smoothstep(.09,.0,dn-vFx.w)*step(.001,vFx.w)*1.6; }`);
     };
     mat.customProgramCacheKey = () => 'rig-' + !!mat.map + !!mat.normalMap;
@@ -206,9 +210,9 @@ export class ActorBatch {
     this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.customDepthMaterial = dep; this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.mesh.count = 0; this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   }
   begin() { this.n = 0; }
-  push(m: THREE.Matrix4, row: number, flash: number, freeze: number, dissolve: number, t: number[], g: number[], ga: number) {
+  push(m: THREE.Matrix4, row: number, flash: number, freeze: number, dissolve: number, t: number[], g: number[], ga: number, det = 0) {
     if (this.n >= this.max) return; const i = this.n++, k = i * 4; m.toArray(this.mesh.instanceMatrix.array, i * 16);
-    this.fx.array.set([row, flash, freeze, dissolve], k); this.tint.array.set([t[0], t[1], t[2], 1], k); this.glow.array.set([g[0], g[1], g[2], ga], k);
+    this.fx.array.set([row, flash, freeze, dissolve], k); this.tint.array.set([t[0], t[1], t[2], det], k); this.glow.array.set([g[0], g[1], g[2], ga], k);
   }
   end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.mesh.instanceMatrix.needsUpdate = this.fx.needsUpdate = this.tint.needsUpdate = this.glow.needsUpdate = true; } }
 }

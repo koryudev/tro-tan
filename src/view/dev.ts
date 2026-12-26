@@ -1,0 +1,6 @@
+// Trang dựng cảnh thử: /dev.html?cls=0&zone=1&lvl=5 — dùng chụp ảnh và soi hiệu ứng.
+import { Gfx } from './gfx.ts'; import { GameView } from './game.ts'; import { World } from '../sim/world.ts'; import { newHero } from '../sim/hero.ts';
+const P = new URLSearchParams(location.search), n = (k: string, d: number) => Number(P.get(k) ?? d); const cv = document.getElementById('c') as HTMLCanvasElement; const gfx = new Gfx(cv); const h = newHero(n('cls', 0), 0, 1, 'Dev', 7); h.lvl = n('lvl', 3); const w = new World(h, n('zone', 1), undefined, n('seed', 21)); const rs = () => gfx.resize(innerWidth, innerHeight, 1); rs(); onresize = rs;
+const v = new GameView(gfx, w); const W = window as any; W.v = v; W.w = w; W.h = h; W.gfx = gfx; W.skip = 0; W.pause = false;
+let last = performance.now(); const loop = (t: number) => { requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000); last = t; if (!v.ready || W.pause) return; w.step(dt); v.frame(dt, innerWidth, innerHeight); if (document.title !== 'ready') document.title = 'ready'; }; requestAnimationFrame(loop);
+/** Chạy nhanh n giây với bước cố định rồi vẽ. */ W.run = (s: number, fn?: () => void) => { for (let t = 0; t < s; t += 1 / 60) { fn?.(); w.step(1 / 60); v.frame(1 / 60, innerWidth, innerHeight); } };
