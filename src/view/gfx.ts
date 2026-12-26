@@ -19,7 +19,7 @@ export class Gfx {
   constructor(canvas: HTMLCanvasElement) {
     this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); this.r.toneMapping = THREE.NoToneMapping; this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.outputColorSpace = THREE.LinearSRGBColorSpace; this.r.info.autoReset = false;
     const M = (fs: string, u: any) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false });
-    this.down = M(`uniform sampler2D t; uniform vec2 px; uniform float first; varying vec2 vUv; vec3 s(float x,float y){ return min(texture2D(t,vUv+vec2(x,y)*px).rgb, vec3(24.)); }
+    this.down = M(`uniform sampler2D t; uniform vec2 px; uniform float first; varying vec2 vUv; vec3 s(float x,float y){ return min(texture2D(t,vUv+vec2(x,y)*px).rgb, vec3(5.)); }
       float k(vec3 c){ return first>.5 ? 1./(1.+max(c.r,max(c.g,c.b))) : 1.; }
       void main(){ vec3 a=s(-1.,-1.),b=s(1.,-1.),c=s(-1.,1.),d=s(1.,1.),e=s(-2.,0.),f=s(2.,0.),g=s(0.,-2.),h=s(0.,2.),m=s(0.,0.); float ka=k(a),kb=k(b),kc=k(c),kd=k(d),km=k(m); vec3 o=(a*ka+b*kb+c*kc+d*kd+m*km)/(ka+kb+kc+kd+km)*.7+(e+f+g+h)*.075; if(first>.5){ float l=max(o.r,max(o.g,o.b)); o*=smoothstep(.75,1.9,l); } gl_FragColor=vec4(o,1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, first: { value: 0 } });
     this.up = M(`uniform sampler2D t; uniform vec2 px; uniform float k; varying vec2 vUv; void main(){ vec3 o=texture2D(t,vUv).rgb*.25; o+=(texture2D(t,vUv+vec2(px.x,0.)).rgb+texture2D(t,vUv-vec2(px.x,0.)).rgb+texture2D(t,vUv+vec2(0.,px.y)).rgb+texture2D(t,vUv-vec2(0.,px.y)).rgb)*.125; o+=(texture2D(t,vUv+px).rgb+texture2D(t,vUv-px).rgb+texture2D(t,vUv+vec2(px.x,-px.y)).rgb+texture2D(t,vUv+vec2(-px.x,px.y)).rgb)*.0625; gl_FragColor=vec4(o*k,1.); }`, { t: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } }); this.up.blending = THREE.AdditiveBlending;
@@ -30,7 +30,7 @@ export class Gfx {
         vec3 c; vec2 dir=(vUv-.5); float k=ca*.35+hurt*.004; if(k>.0004){ c.r=texture2D(t,uv+dir*k).r; c.g=texture2D(t,uv).g; c.b=texture2D(t,uv-dir*k).b; } else c=texture2D(t,uv).rgb;
         // làm nét nhẹ để thân nhân vật nhỏ vẫn rõ
         vec3 nb=(texture2D(t,uv+vec2(px.x,0.)).rgb+texture2D(t,uv-vec2(px.x,0.)).rgb+texture2D(t,uv+vec2(0.,px.y)).rgb+texture2D(t,uv-vec2(0.,px.y)).rgb)*.25; vec3 hi=c-nb; c=max(c+clamp(hi,-.12,.12)*.55,0.);
-        c+=texture2D(b,uv).rgb*bloom; c*=exposure; c+=flash*vec3(1.,.95,.88);
+        { float m=max(c.r,max(c.g,c.b)); if(m>.8){ float e=m-.8; c*=(.8+e/(1.+e*1.25))/m; } } /* nén phần cháy sáng mà giữ sắc: hiệu ứng chồng nhau vẫn còn màu */ c+=texture2D(b,uv).rgb*bloom; c*=exposure; c+=flash*vec3(1.,.95,.88);
         c=c*gain; float l0=dot(c,vec3(.2126,.7152,.0722)); c+=lift*(1.-smoothstep(0.,.5,l0));
         c=aces(c*1.35); c=pow(c,vec3(1./2.2)); float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,sat*(1.-dead*.85)); c=clamp((c-.5)*con+.5,0.,1.); 
         vec2 v=vUv-.5; float vg=dot(v,v); c*=1.-smoothstep(.12,.72,vg)*.72; float hv=smoothstep(.09,.42,vg); c=mix(c,vec3(.16,.015,.02),hv*(hurt*.75+low*.5)); c*=1.-dead*.25;

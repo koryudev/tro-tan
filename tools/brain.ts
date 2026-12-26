@@ -29,5 +29,5 @@ export class Brain {
 /** Nhân vật dựng sẵn cho quay phim và kiểm thử: đủ cấp, đồ, kỹ năng. */
 export function veteran(cls: number, lvl: number, school = 0, diff = 1, seed = 7) {
   const h = newHero(cls, school, diff, 'Tàn Đăng', seed), R = new Rng(seed); let g = 0; while (h.lvl < lvl && g++ < 200) gainXp(h, xpNeed(h.lvl) - h.xp); h.gems += Math.floor(lvl / 3); h.sup = h.sup.map((_, i) => (i * 7 + seed) % 3 ? 1 : 2);
-  if (lvl > 3) for (const type of ['weapon', 'helm', 'chest', 'gloves', 'boots', 'ring', 'amulet'] as any[]) { try { equip(h, genItem(R, lvl, cls, { type, force: 2 })); } catch { /* ô không có */ } } return h;
+  if (lvl > 3) for (const type of ['weapon', 'helm', 'chest', 'gloves', 'boots', 'belt', 'ring', 'ring', 'amulet'] as any[]) { const it = genItem(R, lvl, cls, { type, force: 2 }); h.bag.push(it); equip(h, it); } h.bag = h.bag.filter((i) => i.lvl >= lvl); return h;
 }

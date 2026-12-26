@@ -14,7 +14,7 @@ export interface Curse { mods: StatMods; t: number }
 export interface Unit {
   id: number; kind: 'hero' | 'foe' | 'ally'; key: string; def: EnemyDef | null; mk: string; lvl: number; x: number; y: number; a: number; r: number; hp: number; max: number; sh: number; shT: number; spd: number; scale: number; dmg: number;
   kx: number; ky: number; z: number; mx: number; my: number; anim: Anim; tint: number[]; glow: number[]; ghost: boolean;
-  dead: boolean; dt: number; flash: number; stop: number; hitA: number; born: number; bornDur: number;
+  dead: boolean; dt: number; flash: number; flN?: number; stop: number; hitA: number; born: number; bornDur: number;
   burnT: number; burnD: number; bleedT: number; bleedD: number; poiN: number; poiT: number; poiD: number; shockT: number; chillT: number; frz: number; frzImm: number; stun: number; slowT: number; slow: number; curses: Curse[];
   st: 'sleep' | 'idle' | 'chase' | 'wind' | 'act' | 'rec' | 'flee' | 'intro'; sT: number; atk: Attack | null; atkI: number; cds: number[]; aimX: number; aimY: number; pack: number; elite: string[]; aggro: boolean; phase: number; life: number; next: number; owner: number; jump: Jump | null; spiral: { t: number; n: number; a: number } | null; strafe: number; sub?: Part[]; ctx?: Ctx; aTick: number; hx: number; hy: number; stuck: number;
 }
@@ -209,7 +209,7 @@ export class World {
     go(e, false); if (F.has('addFire')) go('fire', true); if (F.has('addCold')) go('cold', true); if (F.has('addLight')) go('light', true); if (F.has('addPoison')) go('poison', true);
   }
   rawHit(f: Unit, d: number, e: Elem, dot: boolean, crit = false, heavy = false, dir = 0, c?: Ctx) {
-    if (f.dead) return; f.hp -= d; this.dmgLog += d; if (!dot) f.flash = .07; this.emit({ t: 'hit', x: f.x, y: f.y, z: f.scale, d, e, crit, dot, u: f.id, a: dir, heavy, r: f.r }); if (f.def?.id === 'thief' && !dot && this.rng.chance(.35)) this.dropAt({ k: 'gold', n: Math.round(this.rng.range(2, 5) * (2 + f.lvl)) }, f.x, f.y);
+    if (f.dead) return; f.hp -= d; this.dmgLog += d; if (!dot && this.time > (f.flN ?? 0)) { f.flash = .07; f.flN = this.time + .2; } this.emit({ t: 'hit', x: f.x, y: f.y, z: f.scale, d, e, crit, dot, u: f.id, a: dir, heavy, r: f.r }); if (f.def?.id === 'thief' && !dot && this.rng.chance(.35)) this.dropAt({ k: 'gold', n: Math.round(this.rng.range(2, 5) * (2 + f.lvl)) }, f.x, f.y);
     if (f.hp <= 0) { if (this.test) { f.hp = f.max; this.emit({ t: 'die', u: f.id, x: f.x, y: f.y, r: f.r, e }); if (!c?.depth) this.proc('kill', f, c); this.corpses.push({ x: f.x, y: f.y, max: f.max, t: 9, id: f.id }); return; } this.kill(f, e, dir, heavy, c); }
   }
   kill(f: Unit, e: Elem, dir: number, heavy: boolean, c?: Ctx) {
