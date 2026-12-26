@@ -37,8 +37,9 @@ Trò chơi tự lưu vào trình duyệt (`localStorage`). Tải lại trang là
 npm run typecheck
 npm test                                  # luật chơi: sát thương, đồ, Vòng Tàn, lưu và nạp, 180 kỹ năng
 node tools/bot.ts 0 1 5                   # bot chơi không hình: lớp, độ khó, số khu
-npm run e2e                               # trình duyệt thật; cần npm run dev -- --port 5199 đang chạy
-node tools/fps.mjs 40 1920 1080 10        # khung hình khi có 40 quái
+npm run build && npm run e2e              # đi trọn vòng bằng chuột phím thật trên bản đóng gói; thêm: số khu, lớp, độ khó
+node tools/skills.mjs /tmp/anh 0,1 1      # dùng từng kỹ năng trong trình duyệt; cần npm run dev -- --port 5199
+node tools/fps.mjs 40 1920 1080 10        # khung hình khi có 40 quái; cũng cần cổng 5199
 ```
 
 `tools/film.mjs` cho bot chơi thật trong trang rồi quay phim hoặc chụp ảnh. `tools/seq.mjs` cắt một đòn thành chuỗi khung.

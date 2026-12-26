@@ -3,7 +3,7 @@ import { gainXp, xpNeed, newHero, equip, compare, learn, levelSkill, learnNode, 
 import { Rng } from '../src/sim/util.ts'; import { genItem } from '../src/sim/items.ts';
 import type { World } from '../src/sim/world.ts';
 import { SKILLS, SKILL_BY_ID, TIER_LEVEL } from '../src/data/skills.ts';
-import { BRANCH_TIP, pathTo } from '../src/data/passives.ts';
+import { BRANCH_TIP, NODES, pathTo } from '../src/data/passives.ts';
 import { SOCKET_LEVEL } from '../src/data/content.ts';
 import { clearLine, sdfAt } from '../src/sim/map.ts';
 /** Xếp thanh như người chơi: đòn gốc, một chiêu cuối, còn lại là chiêu hồi nhanh, đánh đau nhất. */
@@ -37,3 +37,5 @@ export function veteran(cls: number, lvl: number, school = 0, diff = 1, seed = 7
   const h = newHero(cls, school, diff, 'Tàn Đăng', seed), R = new Rng(seed); let g = 0; while (h.lvl < lvl && g++ < 200) gainXp(h, xpNeed(h.lvl) - h.xp); h.gems += Math.floor(lvl / 3); h.sup = h.sup.map((_, i) => (i * 7 + seed) % 3 ? 1 : 2);
   if (lvl > 3) for (const type of ['weapon', 'helm', 'chest', 'gloves', 'boots', 'belt', 'ring', 'ring', 'amulet'] as any[]) { const it = genItem(R, lvl, cls, { type, force: 2 }); h.bag.push(it); equip(h, it); } h.bag = h.bag.filter((i) => i.lvl >= lvl); return h;
 }
+/** Nút Vòng Tàn kế tiếp nên học, cho bài đi trọn vòng bằng chuột. */
+export function nextNode(h: World['hero']) { const tip = [h.school, 0, 1, 2].map((i) => BRANCH_TIP[h.cls * 3 + i]).find((t) => !h.passive.includes(t)); if (tip === undefined) return null; const id = pathTo(new Set(h.passive), tip)[0]; return NODES[id] ?? null; }
