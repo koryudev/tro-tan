@@ -188,7 +188,7 @@ export class ActorBatch {
         .replace('#include <begin_vertex>', 'vec3 transformed = (sk*vec4(position,1.)).xyz;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uTime; uniform sampler2D tDn,tDc; varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj; varying vec3 vObN; varying float vDet; vec3 gDw; vec2 gDp;\n${NOISE}`)
         .replace('#include <map_fragment>', `#include <map_fragment>
-          diffuseColor.rgb *= vTintC; float dn=0.;
+          { float mx=max(diffuseColor.g,diffuseColor.b), rd=smoothstep(1.7,3.2,diffuseColor.r/(mx+.004)); diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.34,.42),rd); } diffuseColor.rgb *= vTintC; float dn=0.;
           if(vDet>.01){ vec3 n0=normalize(vObN); gDw=pow(abs(n0),vec3(4.)); gDw/=gDw.x+gDw.y+gDw.z; vec3 P=vObj*2.1; vec3 dc=texture2D(tDc,P.zy).rgb*gDw.x+texture2D(tDc,P.xz).rgb*gDw.y+texture2D(tDc,P.xy).rgb*gDw.z; float dl=dot(dc,vec3(.33)); diffuseColor.rgb*=mix(1.,clamp(.55+dl*4.,.5,2.4),vDet); }
           if(vFx.w>0.){ dn = n3(vObj*vec3(26.,18.,26.))*.6+n3(vObj*70.)*.25+(1.-vObj.y)*.15; if(dn<vFx.w) discard; }
           if(vFx.z>0.){ float ic=n3(vObj*22.); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.38,.62,.82),vec3(.85,.95,1.),ic*ic), vFx.z*.82); }`)
@@ -197,7 +197,7 @@ export class ActorBatch {
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           if(vDet>.01){ vec3 P=vObj*2.1; vec2 q=(texture2D(tDn,P.zy).xy-.5)*gDw.x+(texture2D(tDn,P.xz).xy-.5)*gDw.y+(texture2D(tDn,P.xy).xy-.5)*gDw.z; vec3 T=normalize(cross(normal,vec3(.03,1.,.01))+1e-4),B=cross(normal,T); normal=normalize(normal+(T*q.x+B*q.y)*1.9*vDet); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          { vec3 vd=normalize(vViewPosition); float fr=pow(1.-clamp(dot(vd,normal),0.,1.),3.); float upn=.3+.7*smoothstep(-.3,.8,dot(normal,normalize((viewMatrix*vec4(-.5,.7,-.55,0.)).xyz))); totalEmissiveRadiance += vGlowC.rgb*vGlowC.a*(fr*upn + .035);
+          { vec3 vd=normalize(vViewPosition); float fr=pow(1.-clamp(dot(vd,normal),0.,1.),3.); float upn=.3+.7*smoothstep(-.3,.8,dot(normal,normalize((viewMatrix*vec4(-.5,.7,-.55,0.)).xyz))); totalEmissiveRadiance += vGlowC.rgb*vGlowC.a*(min(fr,.42)*upn + .03);
             totalEmissiveRadiance += vec3(1.,.93,.82)*vFx.y*(.16+fr)*1.5; totalEmissiveRadiance += vec3(.2,.5,.8)*vFx.z*fr*.9;
             if(vFx.w>0.) totalEmissiveRadiance += vec3(4.,1.1,.18)*smoothstep(.09,.0,dn-vFx.w)*step(.001,vFx.w)*1.6; }`);
     };

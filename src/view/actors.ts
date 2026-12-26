@@ -12,7 +12,7 @@ const H2: Atk = ['two-handed-horizontal-swing', .16, .5, 1.25], OV: Atk = ['two-
 const K = (h: number, idle: string, run: string, atk: Kit['atk'], o: Partial<Kit> = {}): Kit => ({ h, idle, run, atk, ...o });
 const mob = (swing: Atk[], o: Kit['atk'] = {}): Kit['atk'] => ({ swing, slam: [OV], thrust: [TH], cast: [PB], shoot: [CA], leap: [JA], ...o });
 export const KITS: Record<string, Kit> = {
-  knight: K(2.08, 'idle-lantern', 'run-anime', { slash: [H2, SA, SC], slam: [OV], thrust: [TH], cast: [PB], raise: [PB], throw: [TO], shoot: [TO], leap: [JA], dash: [TH] }, { wR: 'w_claymore', wS: .86, rim: 1 }),
+  knight: K(2.08, 'idle-subtle', 'run-anime', { slash: [H2, SA, SC], slam: [OV], thrust: [TH], cast: [PB], raise: [PB], throw: [TO], shoot: [TO], leap: [JA], dash: [TH] }, { wR: 'w_claymore', wS: .86, rim: 1 }),
   priestess: K(1.95, 'polearm-idle', 'polearm-run', { slash: [ST], slam: [SS], thrust: [TH], cast: [SP], raise: [PB], throw: [TO], shoot: [SP], leap: [JA], dash: [TH] }, { rim: 1 }),
   frost: K(1.95, 'one-hand-weapon-idle', 'sprint', { slash: [SA, SB, SC], slam: [OV], thrust: [STB, TH], cast: [CA], raise: [PB], throw: [KT], shoot: [SP], leap: [JA], dash: [STB] }, { wR: 'w_long', wS: .62, rim: 1 }),
   storm: K(1.98, 'fighting-idle', 'run-anime', { slash: [CR, SB, SA], slam: [OV], thrust: [STB], cast: [CA], raise: [PB], throw: [KT], shoot: [SP], leap: [JA], dash: [STB] }, { wR: 'w_scimitar', wL: 'w_scimitar', wS: .5, rim: 1 }),
