@@ -25,7 +25,7 @@ export const CLASSES: ClassDef[] = [
     schools: [{ name: 'Băng Kết', desc: 'Tinh thể, đóng băng, vỡ vụn' }, { name: 'Vũ Kiếm', desc: 'Lướt và chém liên hoàn' }, { name: 'Bạo Tuyết', desc: 'Bão, sói, vùng giá lạnh' }] },
   { name: 'Lôi Khách', title: 'Song đao', weapon: 'Song đao', model: 'storm', elem: 'light', color: '#9b7bff', rate: [2, 5, 3],
     lore: 'Bị sét đánh ba lần. Lần thứ tư, sét đến xin học.',
-    base: { str: 8, dex: 17, int: 9, movePct: 6 },
+    base: { str: 10, dex: 17, int: 9, movePct: 6, life: 15, critChance: 5, dmgPct: 22 },
     schools: [{ name: 'Lôi Mạch', desc: 'Sét lan và thiên lôi' }, { name: 'Phong Ảnh', desc: 'Tốc độ, lướt, ảnh phân' }, { name: 'Từ Trường', desc: 'Hút, đẩy, cầu điện' }] },
   { name: 'Dạ Liệp', title: 'Nỏ săn', weapon: 'Nỏ', model: 'hunter', elem: 'phys', color: '#48a999', rate: [2, 4, 5],
     lore: 'Thợ săn nhận tiền công bằng bóng đêm. Khách hàng trả đủ thì trời mới sáng.',
@@ -96,10 +96,10 @@ export const ENEMIES: Record<string, EnemyDef> = Object.fromEntries(([
   E({ id: 'k_garg', name: 'Thạch Dực', model: 'gargoyle', hp: 1.6, dmg: 1.2, speed: 3.8, xp: 1.6, atk: [sw(2, .4, 1.4), { k: 'leap', range: 9, wind: .7, cd: 4.5, m: 1.5, r: 2.1 }], pack: 2, w: 1.6, death: 'stone' }),
   E({ id: 'k_seraph', name: 'Ca Sư Không Mặt', model: 'seraph', hp: 1, dmg: 1.1, ai: 'ranged', xp: 2, elem: 'light', atk: [{ k: 'proj', range: 11, wind: .65, cd: 2.4, m: .7, n: 2, ang: 18, sp: 14, v: 'feather', e: 'light' }, { k: 'line', range: 12, wind: 1, cd: 6, m: 1.7, len: 13, w: 1.3, v: 'gold', e: 'light' }], pack: 1, w: 1.2 }),
   // Mạch Thịt
-  E({ id: 'm_crawl', name: 'Kẻ Bò', model: 'crawler', hp: .8, speed: 3.4, r: .5, atk: [sw(1.7, .4, 1.3)], tint: [1.1, .7, .65], pack: 6, w: 3, gait: 'crawl' }),
-  E({ id: 'm_ghoul', name: 'Kẻ Lột Da', model: 'ghoul', hp: 1.5, dmg: 1.25, speed: 4.5, xp: 1.5, atk: [sw(2, .35, 1, .9), { k: 'leap', range: 7, wind: .6, cd: 5, m: 1.3, r: 1.7 }], tint: [1.15, .62, .58], pack: 3, w: 2 }),
+  E({ id: 'm_crawl', name: 'Kẻ Bò', model: 'crawler', hp: .8, speed: 3.4, r: .5, atk: [sw(1.7, .4, 1.3)], tint: [1.12, 1, .94], pack: 6, w: 3, gait: 'crawl' }),
+  E({ id: 'm_ghoul', name: 'Kẻ Lột Da', model: 'ghoul', hp: 1.5, dmg: 1.25, speed: 4.5, xp: 1.5, atk: [sw(2, .35, 1, .9), { k: 'leap', range: 7, wind: .6, cd: 5, m: 1.3, r: 1.7 }], tint: [1.15, .98, .92], pack: 3, w: 2 }),
   E({ id: 'm_mind', name: 'Mẫu Xúc Tu', model: 'tentacle', hp: 2.4, dmg: 1.3, speed: 2.2, xp: 2.6, r: .7, scale: 1.2, elem: 'shadow', ai: 'ranged', atk: [{ k: 'circle', range: 11, wind: 1, cd: 3.4, m: 1.2, n: 3, r: 1.7, v: 'flesh', e: 'shadow' }, { k: 'burst', range: 8, wind: .9, cd: 6, m: .7, n: 14, sp: 7, v: 'skull', e: 'shadow' }], tint: [1.2, .6, .6], pack: 1, w: 1 }),
-  E({ id: 'm_boom', name: 'Bào Thai Nổ', model: 'zombie', hp: .9, speed: 3.9, scale: .95, elem: 'poison', atk: [{ k: 'boom', range: 1.8, wind: .75, cd: 9, m: 2, r: 2.8, v: 'poison', e: 'poison' }], tint: [.95, .75, .5], glow: [.15, .3, .02], pack: 3, w: 1.2, gait: 'shamble' }),
+  E({ id: 'm_boom', name: 'Bào Thai Nổ', model: 'zombie', hp: .9, speed: 3.9, scale: .95, elem: 'poison', atk: [{ k: 'boom', range: 1.8, wind: .75, cd: 9, m: 2, r: 2.8, v: 'poison', e: 'poison' }], tint: [.95, .95, .72], glow: [.15, .3, .02], pack: 3, w: 1.2, gait: 'shamble' }),
   // Lò Vua Cháy
   E({ id: 'o_demon', name: 'Thợ Lò', model: 'demon', hp: 1.9, dmg: 1.3, speed: 3.4, xp: 1.8, scale: 1.1, elem: 'fire', atk: [sw(2.2, .5, 1.5, 1.1), { k: 'line', range: 7, wind: .8, cd: 5, m: 1.4, len: 8, w: 1.4, v: 'lava', e: 'fire' }], pack: 3, w: 2.4 }),
   E({ id: 'o_hound', name: 'Chó Than', model: 'hound', hp: 1, dmg: 1, speed: 6, r: .55, atk: [sw(1.8, .3, 1.1, .8), { k: 'charge', range: 9, wind: .55, cd: 4.5, m: 1.4, len: 9, w: 1.4 }], pack: 4, w: 2, elem: 'fire', gait: 'quad' }),
@@ -107,24 +107,24 @@ export const ENEMIES: Record<string, EnemyDef> = Object.fromEntries(([
   E({ id: 'o_lich', name: 'Cận Thần Cháy', model: 'lich', hp: 2.4, dmg: 1.4, speed: 2.5, xp: 3, scale: 1.12, ai: 'ranged', elem: 'shadow', atk: [{ k: 'proj', range: 11, wind: .6, cd: 2.2, m: .8, n: 5, ang: 50, sp: 10, v: 'skull', e: 'shadow' }, { k: 'circle', range: 12, wind: 1, cd: 4, m: 1.6, n: 2, r: 2.4, v: 'fire', e: 'fire' }, { k: 'summon', range: 12, wind: .8, cd: 11, m: 0, kind: 'o_imp', n: 2 }], pack: 1, w: .8 }),
   E({ id: 'thief', name: 'Kẻ Trộm Mộ', model: 'ghoul', hp: 4, dmg: .1, speed: 6.4, xp: 4, ai: 'flee', atk: [], tint: [1.4, 1.1, .5], glow: [.25, .16, 0], pack: 1, w: 0 }),
   // Trùm
-  E({ id: 'b_frost', name: 'Bàng Nham', model: 'colossus', hp: 34, dmg: 1.8, speed: 2.2, r: 1.9, scale: 3, xp: 40, elem: 'cold', ai: 'boss', death: 'ice', tint: [1.25, 1.28, 1.35], glow: [.03, .12, .22], atk: [
+  E({ id: 'b_frost', name: 'Bàng Nham', model: 'colossus', hp: 48, dmg: 1.8, speed: 2.2, r: 1.9, scale: 3, xp: 40, elem: 'cold', ai: 'boss', death: 'ice', tint: [1.25, 1.28, 1.35], glow: [.03, .12, .22], atk: [
     { k: 'swing', range: 5.5, wind: .8, cd: 2.2, m: 1.2, ang: 120 }, { k: 'circle', range: 7, wind: 1.1, cd: 5, m: 1.7, r: 5.5, v: 'crystal', e: 'cold', anim: 'slam' },
     { k: 'lanes', range: 30, wind: 1.2, cd: 9, m: 1.5, n: 5, w: 1.9, gap: 4, len: 30, v: 'crystal', e: 'cold' }, { k: 'chase', range: 30, wind: .85, cd: 8, m: 1.3, n: 5, r: 2.6, v: 'hail', e: 'cold', phase: 1 },
     { k: 'ring', range: 30, wind: 1.5, cd: 12, m: 1.8, r: 13, w: 5, v: 'crystal', e: 'cold', phase: 1 }, { k: 'summon', range: 30, wind: 1, cd: 18, m: 0, kind: 'f_skel', n: 5, phase: 1 }, { k: 'cross', range: 30, wind: 1.1, cd: 9, m: 1.6, n: 4, w: 2.4, len: 18, v: 'crystal', e: 'cold', phase: 2 }] }),
-  E({ id: 'b_sun', name: 'Hạ Nhật Khuyển Vương', model: 'anubis', hp: 36, dmg: 1.8, speed: 3.2, r: 1.5, scale: 2.9, xp: 48, elem: 'fire', ai: 'boss', glow: [.35, .2, .02], atk: [
+  E({ id: 'b_sun', name: 'Hạ Nhật Khuyển Vương', model: 'anubis', hp: 62, dmg: 1.8, speed: 3.2, r: 1.7, scale: 3.5, xp: 48, elem: 'fire', ai: 'boss', glow: [.10, .06, .02], atk: [
     { k: 'line', range: 9, wind: .8, cd: 2.4, m: 1.2, len: 11, w: 2.2, v: 'thrust' }, { k: 'spiral', range: 30, wind: .7, cd: 8, m: .6, n: 36, sp: 8, dur: 2.4, v: 'ember', e: 'fire' },
     { k: 'circle', range: 30, wind: 1.2, cd: 6, m: 1.6, n: 6, r: 3, v: 'meteor', e: 'fire' }, { k: 'cross', range: 30, wind: 1.1, cd: 9, m: 1.6, n: 8, w: 1.8, len: 20, v: 'gold', e: 'fire', phase: 1 },
     { k: 'charge', range: 20, wind: .9, cd: 7, m: 1.7, len: 14, w: 3 }, { k: 'ring', range: 30, wind: 1.4, cd: 11, m: 1.9, r: 12, w: 6, v: 'fire', e: 'fire', phase: 1 }, { k: 'summon', range: 30, wind: .8, cd: 16, m: 0, kind: 's_scarab', n: 9, phase: 2 }] }),
-  E({ id: 'b_sky', name: 'Auvarren, Kim Lân', model: 'dragon', hp: 40, dmg: 1.9, speed: 3, r: 2.2, scale: 4.2, xp: 60, elem: 'light', ai: 'boss', glow: [.2, .14, .03], atk: [
+  E({ id: 'b_sky', name: 'Lạc Vân Kim Long', model: 'dragon', hp: 72, dmg: 1.9, speed: 3, r: 2.2, scale: 4.2, xp: 60, elem: 'light', ai: 'boss', glow: [.2, .14, .03], atk: [
     { k: 'cone', range: 9, wind: .9, cd: 3.6, m: 1.4, r: 10, ang: 70, v: 'gold', e: 'light' }, { k: 'swing', range: 5.5, wind: .7, cd: 2.4, m: 1.1, ang: 150 }, { k: 'lanes', range: 30, wind: 1.1, cd: 8, m: 1.6, n: 6, w: 1.7, gap: 3.6, len: 34, v: 'gold', e: 'light' },
     { k: 'leap', range: 25, wind: 1.1, cd: 8, m: 1.9, r: 5 }, { k: 'burst', range: 30, wind: .8, cd: 6, m: .6, n: 28, sp: 9, v: 'feather', e: 'light', phase: 1 }, { k: 'chase', range: 30, wind: .75, cd: 9, m: 1.4, n: 8, r: 2.4, v: 'bolt', e: 'light', phase: 1 }, { k: 'spiral', range: 30, wind: .6, cd: 11, m: .55, n: 60, sp: 8, dur: 3, v: 'feather', e: 'light', phase: 2 }] }),
-  E({ id: 'b_flesh', name: 'Tam Khẩu Mẫu', model: 'hydra', hp: 46, dmg: 1.9, speed: 1.7, r: 2.4, scale: 4.4, xp: 72, elem: 'poison', ai: 'boss', tint: [1.15, .78, .66], glow: [.05, .012, .008], atk: [
-    { k: 'cone', range: 9, wind: .85, cd: 3, m: 1.2, r: 11, ang: 50, v: 'poison', e: 'poison' }, { k: 'swing', range: 6, wind: .7, cd: 2.4, m: 1.2, ang: 140 }, { k: 'circle', range: 30, wind: 1.1, cd: 5, m: 1.4, n: 8, r: 2.6, v: 'flesh', e: 'shadow' },
-    { k: 'summon', range: 30, wind: 1, cd: 13, m: 0, kind: 'm_boom', n: 4 }, { k: 'burst', range: 30, wind: .8, cd: 7, m: .6, n: 24, sp: 7, v: 'vial', e: 'poison', phase: 1 }, { k: 'cross', range: 30, wind: 1, cd: 8, m: 1.6, n: 6, w: 2.4, len: 18, v: 'flesh', e: 'shadow', phase: 1 }, { k: 'chase', range: 30, wind: .7, cd: 8, m: 1.3, n: 10, r: 2.4, v: 'poison', e: 'poison', phase: 2 }] }),
-  E({ id: 'b_king', name: 'Vharok, Vua Tàn Than', model: 'demonlord', hp: 56, dmg: 2.1, speed: 3.4, r: 1.7, scale: 3.1, xp: 100, elem: 'fire', ai: 'boss', glow: [.05, .02, .015], atk: [
-    { k: 'swing', range: 6, wind: .6, cd: 1.9, m: 1.2, ang: 140 }, { k: 'charge', range: 20, wind: .8, cd: 6, m: 1.8, len: 16, w: 3.2 }, { k: 'lanes', range: 30, wind: 1, cd: 8, m: 1.6, n: 7, w: 1.7, gap: 3.5, len: 34, v: 'lava', e: 'fire' },
+  E({ id: 'b_flesh', name: 'Tam Khẩu Mẫu', model: 'hydra', hp: 82, dmg: 1.9, speed: 1.7, r: 2.4, scale: 4.4, xp: 72, elem: 'poison', ai: 'boss', tint: [1.15, .78, .66], glow: [.05, .012, .008], atk: [
+    { k: 'cone', range: 9, wind: .85, cd: 3, m: 1.2, r: 11, ang: 50, v: 'poison', e: 'poison' }, { k: 'swing', range: 6, wind: .7, cd: 2.4, m: 1.2, ang: 140 }, { k: 'circle', range: 30, wind: 1.1, cd: 5, m: 1.4, n: 6, r: 2.6, v: 'flesh', e: 'shadow' },
+    { k: 'summon', range: 30, wind: 1, cd: 13, m: 0, kind: 'm_boom', n: 4 }, { k: 'burst', range: 30, wind: .8, cd: 7, m: .6, n: 24, sp: 7, v: 'vial', e: 'poison', phase: 1 }, { k: 'cross', range: 30, wind: 1, cd: 8, m: 1.6, n: 6, w: 2.4, len: 18, v: 'flesh', e: 'shadow', phase: 1 }, { k: 'chase', range: 30, wind: .7, cd: 8, m: 1.3, n: 7, r: 2.4, v: 'poison', e: 'poison', phase: 2 }] }),
+  E({ id: 'b_king', name: 'Tận Viêm Đế', model: 'demonlord', hp: 92, dmg: 2.1, speed: 3.4, r: 1.7, scale: 3.1, xp: 100, elem: 'fire', ai: 'boss', glow: [.05, .02, .015], atk: [
+    { k: 'swing', range: 6, wind: .6, cd: 1.9, m: 1.2, ang: 140 }, { k: 'charge', range: 20, wind: .85, cd: 7, m: 1.5, len: 16, w: 3.2 }, { k: 'lanes', range: 30, wind: 1, cd: 8, m: 1.6, n: 7, w: 1.7, gap: 3.5, len: 34, v: 'lava', e: 'fire' },
     { k: 'circle', range: 30, wind: 1, cd: 5, m: 1.6, n: 7, r: 3, v: 'meteor', e: 'fire' }, { k: 'ring', range: 30, wind: 1.3, cd: 10, m: 2, r: 13, w: 6.5, v: 'fire', e: 'fire' }, { k: 'spiral', range: 30, wind: .6, cd: 10, m: .55, n: 70, sp: 9, dur: 3, v: 'ember', e: 'fire', phase: 1 },
-    { k: 'summon', range: 30, wind: .8, cd: 16, m: 0, kind: 'o_hound', n: 4, phase: 1 }, { k: 'cross', range: 30, wind: .9, cd: 7, m: 1.7, n: 8, w: 2, len: 20, v: 'lava', e: 'fire', phase: 2 }, { k: 'chase', range: 30, wind: .6, cd: 7, m: 1.4, n: 12, r: 2.6, v: 'meteor', e: 'fire', phase: 2 }] }),
+    { k: 'summon', range: 30, wind: .8, cd: 16, m: 0, kind: 'o_hound', n: 4, phase: 1 }, { k: 'cross', range: 30, wind: .9, cd: 7, m: 1.7, n: 8, w: 2, len: 20, v: 'lava', e: 'fire', phase: 2 }, { k: 'chase', range: 30, wind: .6, cd: 7, m: 1.4, n: 8, r: 2.6, v: 'meteor', e: 'fire', phase: 2 }] }),
 ] as EnemyDef[]).map((e) => [e.id, e]));
 
 export const MINIONS: Record<string, { name: string; model: string; hp: number; dmg: number; speed: number; range: number; rate: number; scale: number; v?: string; tint: [number, number, number]; glow: [number, number, number]; ghost?: boolean }> = {
@@ -145,9 +145,9 @@ export const ZONES: ZoneDef[] = [
   { id: 'town', name: 'Trạm Đèn Cuối', sub: 'Nơi trú an toàn', lvl: [1, 1], boss: '', bossLine: '', foes: [], style: 'town', quest: 'Gặp Người Giữ Đèn', rooms: 0 },
   { id: 'frost', name: 'Lũy Sương Câm', sub: 'Thành đá quên tiếng người', lvl: [1, 6], boss: 'b_frost', bossLine: 'Thành đã đổ, nhưng chưa ai bảo nó thôi gác.', foes: ['f_skel', 'f_archer', 'f_wolf', 'f_knight'], style: 'frost', quest: 'Đập vỡ Bàng Nham', rooms: 6 },
   { id: 'sun', name: 'Điện Nhật Trầm', sub: 'Nơi mặt trời được chôn', lvl: [7, 12], boss: 'b_sun', bossLine: 'Nó chôn mặt trời, rồi nằm canh nấm mộ.', foes: ['s_mummy', 's_guard', 's_medusa', 's_scarab'], style: 'sun', quest: 'Hạ Khuyển Vương dưới điện', rooms: 6 },
-  { id: 'sky', name: 'Thiên Lan Vỡ', sub: 'Bậc thềm cuối của bầu trời', lvl: [13, 18], boss: 'b_sky', bossLine: 'Họ gọi nó là thần, cho đến bữa nó đói.', foes: ['k_knight', 'k_paladin', 'k_garg', 'k_seraph'], style: 'sky', quest: 'Kéo Auvarren xuống đất', rooms: 7 },
+  { id: 'sky', name: 'Thiên Lan Vỡ', sub: 'Bậc thềm cuối của bầu trời', lvl: [13, 18], boss: 'b_sky', bossLine: 'Họ gọi nó là thần, cho đến bữa nó đói.', foes: ['k_knight', 'k_paladin', 'k_garg', 'k_seraph'], style: 'sky', quest: 'Kéo Lạc Vân xuống đất', rooms: 7 },
   { id: 'flesh', name: 'Mạch Thịt', sub: 'Đất ở đây có nhịp tim', lvl: [19, 24], boss: 'b_flesh', bossLine: 'Một miệng khóc, một miệng cầu, một miệng nhai.', foes: ['m_crawl', 'm_ghoul', 'm_mind', 'm_boom'], style: 'flesh', quest: 'Bịt ba miệng của Tam Khẩu Mẫu', rooms: 7 },
-  { id: 'king', name: 'Lò Vua Cháy', sub: 'Ngai đặt trên than hồng', lvl: [25, 30], boss: 'b_king', bossLine: 'Ngài đốt cả vương quốc để sưởi một mình.', foes: ['o_demon', 'o_hound', 'o_imp', 'o_lich'], style: 'king', quest: 'Dập tắt Vharok', rooms: 7 },
+  { id: 'king', name: 'Lò Vua Cháy', sub: 'Ngai đặt trên than hồng', lvl: [25, 30], boss: 'b_king', bossLine: 'Ngài đốt cả vương quốc để sưởi một mình.', foes: ['o_demon', 'o_hound', 'o_imp', 'o_lich'], style: 'king', quest: 'Dập tắt Tận Viêm Đế', rooms: 7 },
 ];
 
 export const DIFFS = [

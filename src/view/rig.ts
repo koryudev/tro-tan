@@ -178,6 +178,21 @@ float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `;
 
+/** Biến thể bề mặt: màu, độ gồ, độ bóng, phần tự sáng. */
+const BUMP = 'vec3 bumpN(vec3 N,float h){vec3 P=-vViewPosition,dx=dFdx(P),dy=dFdy(P),r1=cross(dy,N),r2=cross(N,dx);float det=dot(dx,r1);vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(det)*N-g);}';
+const FLESH = /^(ghoul|crawler|zombie|tentacle)$/;
+const SKINS: Record<string, { c: string; e?: string }> = {
+  // đồng cổ xỉn, vải bám cát, da đá bazan nứt; chỉ trùm (vDet lớn) lộ than nắng trong khe nứt
+  anubis: { c: `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)), mxk=max(k.r,max(k.g,k.b)), mnk=min(k.r,min(k.g,k.b)), sat=(mxk-mnk)/(mxk+.01); float au=smoothstep(.35,.6,sat)*smoothstep(.02,.10,k.r-k.b), wh=smoothstep(.16,.34,l)*(1.-au)*smoothstep(.45,.2,sat), bl=smoothstep(.3,.6,sat)*smoothstep(.01,.05,k.b-k.r);
+    float a=n3(vObj*13.), b=n3(vObj*41.), pat=smoothstep(.45,.75,a+b*.3-.05); vec3 bz=mix(vec3(.23,.145,.062),vec3(.085,.12,.095),pat)*(.55+l*1.1)*(.7+.6*b); vec3 cl=mix(vec3(.30,.245,.17),vec3(.12,.085,.055),smoothstep(.35,.75,a))*(.5+l*.7); vec3 bs=vec3(.052,.043,.037)*(.6+b*.9)+l*.25;
+    diffuseColor.rgb=mix(bs,bz,au); diffuseColor.rgb=mix(diffuseColor.rgb,cl,wh); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.062,.066)*(.6+b),bl*(1.-au));
+    float w=n3(vObj*24.)*.35, cr=abs(n3(vObj*vec3(8.,9.5,8.)+w)-.5), ma=smoothstep(.40,.60,n3(vObj*3.1+5.)); gHorn=max(au,wh)*.0; gHot=smoothstep(.022,.004,cr)*ma*(1.-wh); diffuseColor.rgb*=1.-.75*gHot; gBump=(a*.5+b*.6)*.006-smoothstep(.05,.0,cr)*ma*.012; gRough=mix(.82,.58,au*(1.-pat)); gMet=au*(1.-pat)*.55; }`, e: 'float bo=smoothstep(.32,.44,vDet), pu=.75+.25*sin(uTime*1.3+vObj.y*6.); totalEmissiveRadiance+=vec3(2.3,.95,.16)*gHot*bo*pu+vec3(.16,.12,.06)*fr*bo;' },
+  // da khô nứt nẻ, gân tím, mảng thịt trần còn ướt và máu khô ở tay, miệng, bụng
+  flesh: { c: `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)); float w=n3(vObj*9.), f=n3(vObj*34.+w*2.), v0=abs(n3(vObj*vec3(11.,6.,11.)+w*1.3)-.5), v1=abs(n3(vObj*vec3(23.,17.,23.)+f*.5+4.)-.5), cr=abs(n3(vObj*vec3(30.,38.,30.)+w)-.5); float raw=smoothstep(.54,.68,n3(vObj*4.7+2.)*.8+f*.22), dry=smoothstep(.50,.70,n3(vObj*6.3+11.)*.75+f*.3+smoothstep(.42,.12,vObj.y)*.10+smoothstep(.12,.30,abs(vObj.x))*.14);
+    float vein=smoothstep(.075,.0,v0)*(1.-raw), crk=smoothstep(.045,.0,cr)*smoothstep(.45,.65,w)*(1.-raw); vec3 skin=mix(vec3(.255,.262,.235),vec3(.135,.125,.125),smoothstep(.3,.7,w))*(.4+l*1.2)*(.8+f*.4); skin=mix(skin,vec3(.07,.05,.085),vein*.5); skin*=1.-.5*crk; vec3 meat=mix(vec3(.062,.017,.018),vec3(.15,.075,.058),smoothstep(.12,.02,v1))*(.6+f*.7); vec3 c=mix(skin,meat,raw); c=mix(c,vec3(.034,.012,.010)*(.7+f),dry*.85);
+    diffuseColor.rgb=c; gBump=vein*.006+f*.004-crk*.009-raw*.008+smoothstep(.10,.0,v1)*raw*.008+dry*f*.006; gRough=mix(mix(.74,.30,raw),.66,dry); gMet=0.; }` },
+};
+const skinOf = (k: string) => SKINS[FLESH.test(k) ? 'flesh' : k];
 /** Một loại mô hình = một lượt vẽ (cộng một lượt đổ bóng). */
 export class ActorBatch {
   cape = new THREE.Vector2();
@@ -195,25 +210,26 @@ export class ActorBatch {
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SKIN_PARS)
         .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${SKIN_MAT}\nvec3 cw=capeWave(position); if(cw.x!=0.){ objectNormal=normalize(objectNormal-vec3(cw.yz,0.)*sign(objectNormal.z)*.8); } vObN=objectNormal; objectNormal = mat3(sk)*objectNormal;\n#ifdef USE_TANGENT\nobjectTangent = mat3(sk)*objectTangent;\n#endif`)
         .replace('#include <begin_vertex>', 'vec3 transformed = (sk*vec4(position+vec3(0.,0.,cw.x),1.)).xyz;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uTime; uniform sampler2D tDn,tDc; varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj; varying vec3 vObN; varying float vDet; vec3 gDw; vec2 gDp; float gHot=0., gHorn=0.;\n${NOISE}`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uTime; uniform sampler2D tDn,tDc; varying vec4 vFx; varying vec3 vTintC; varying vec4 vGlowC; varying vec3 vObj; varying vec3 vObN; varying float vDet; vec3 gDw; vec2 gDp; float gHot=0., gHorn=0., gBump=0., gRough=.7, gMet=0.;\n${NOISE}${skinOf(model.key) ? BUMP : ''}`)
         .replace('#include <map_fragment>', `#include <map_fragment>
-          { float mx=max(diffuseColor.g,diffuseColor.b), rd=smoothstep(1.7,3.2,diffuseColor.r/(mx+.004)); diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.34,.42),rd); } ${model.key === 'frost' ? '{ float o=max(diffuseColor.r,diffuseColor.b), gd=smoothstep(1.02,1.25,diffuseColor.g/(o+.004)); float l=dot(diffuseColor.rgb,vec3(.33)); diffuseColor.rgb=mix(diffuseColor.rgb,l*vec3(.42,.66,1.05),gd); }' : model.key === 'colossus' ? `{ vec3 k=diffuseColor.rgb; float vn0=abs(n3(vObj*vec3(9.,11.,9.)+n3(vObj*23.)*.35)-.5), hot=max(smoothstep(.02,.09,k.r-max(k.g,k.b)*1.5), smoothstep(.015,.004,vn0)*smoothstep(.53,.62,n3(vObj*4.3+7.))*.7), l=dot(k,vec3(.33)); float horn=smoothstep(.10,.22,l)*smoothstep(.02,.07,k.r-k.b); gHot=hot; gHorn=horn; diffuseColor.rgb=mix(vec3(l)*vec3(.92,1.02,1.2)*2.7+.022, vec3(.16,.34,.5)+l*.35, horn); hot*=1.-horn; gHot=hot; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.05,.08),hot); }` : ''} ${model.key === 'demonlord' ? `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)); float w=n3(vObj*21.)*.4, vn0=abs(n3(vObj*vec3(6.5,8.,6.5)+w)-.5), vn1=abs(n3(vObj*15.+w+9.)-.5); float mk=smoothstep(.46,.64,n3(vObj*2.9+3.)); gHot=max(smoothstep(.028,.006,vn0),smoothstep(.02,.005,vn1)*.55)*mk; gHorn=mk*smoothstep(.13,.0,vn0); diffuseColor.rgb=mix(vec3(l)*vec3(1.15,.98,1.05),k,.22)*1.9+.012; diffuseColor.rgb*=1.-.8*gHot; }` : ''} ${model.key === 'storm' ? 'diffuseColor.rgb=min(diffuseColor.rgb,vec3(.115,.12,.145));' : ''} diffuseColor.rgb *= vTintC; float dn=0.;
+          { float mx=max(diffuseColor.g,diffuseColor.b), rd=smoothstep(1.7,3.2,diffuseColor.r/(mx+.004)); diffuseColor.rgb*=mix(vec3(1.),vec3(.42,.34,.42),rd); } ${model.key === 'frost' ? '{ float o=max(diffuseColor.r,diffuseColor.b), gd=smoothstep(1.02,1.25,diffuseColor.g/(o+.004)); float l=dot(diffuseColor.rgb,vec3(.33)); diffuseColor.rgb=mix(diffuseColor.rgb,l*vec3(.42,.66,1.05),gd); }' : model.key === 'colossus' ? `{ vec3 k=diffuseColor.rgb; float vn0=abs(n3(vObj*vec3(9.,11.,9.)+n3(vObj*23.)*.35)-.5), hot=max(smoothstep(.02,.09,k.r-max(k.g,k.b)*1.5), smoothstep(.015,.004,vn0)*smoothstep(.53,.62,n3(vObj*4.3+7.))*.7), l=dot(k,vec3(.33)); float horn=smoothstep(.10,.22,l)*smoothstep(.02,.07,k.r-k.b); gHot=hot; gHorn=horn; diffuseColor.rgb=mix(vec3(l)*vec3(.92,1.02,1.2)*2.7+.022, vec3(.16,.34,.5)+l*.35, horn); hot*=1.-horn; gHot=hot; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.02,.05,.08),hot); }` : ''} ${model.key === 'demonlord' ? `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)); float w=n3(vObj*21.)*.4, vn0=abs(n3(vObj*vec3(6.5,8.,6.5)+w)-.5), vn1=abs(n3(vObj*15.+w+9.)-.5); float mk=smoothstep(.46,.64,n3(vObj*2.9+3.)); gHot=max(smoothstep(.028,.006,vn0),smoothstep(.02,.005,vn1)*.55)*mk; gHorn=mk*smoothstep(.13,.0,vn0); diffuseColor.rgb=mix(vec3(l)*vec3(1.15,.98,1.05),k,.22)*1.9+.012; diffuseColor.rgb*=1.-.8*gHot; }` : ''} ${model.key === 'storm' ? 'diffuseColor.rgb=min(diffuseColor.rgb,vec3(.115,.12,.145));' : ''} ${skinOf(model.key)?.c ?? ''} diffuseColor.rgb *= vTintC; float dn=0.;
           if(vDet>.01){ vec3 n0=normalize(vObN); gDw=pow(abs(n0),vec3(4.)); gDw/=gDw.x+gDw.y+gDw.z; vec3 P=vObj*2.1; vec3 dc=texture2D(tDc,P.zy).rgb*gDw.x+texture2D(tDc,P.xz).rgb*gDw.y+texture2D(tDc,P.xy).rgb*gDw.z; float dl=dot(dc,vec3(.33)); diffuseColor.rgb*=mix(1.,clamp(.55+dl*4.,.5,2.4),vDet); }
           if(vFx.w>0.){ dn = n3(vObj*vec3(26.,18.,26.))*.6+n3(vObj*70.)*.25+(1.-vObj.y)*.15; if(dn<vFx.w) discard; }
           if(vFx.z>0.){ float ic=n3(vObj*22.); diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.38,.62,.82),vec3(.85,.95,1.),ic*ic), vFx.z*.82); }`)
         .replace('#include <opaque_fragment>', model.key === 'colossus' ? 'float oL=dot(outgoingLight,vec3(.33)); outgoingLight=mix(outgoingLight,oL*vec3(.74,.96,1.28),.72*(1.-gHot)*(1.-gHorn))/(1.+oL*.45);\n#include <opaque_fragment>' : '#include <opaque_fragment>')
-        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = mix(max(roughnessFactor,.28), .12, vFx.z); roughnessFactor=mix(roughnessFactor,.12,gHorn);`)
-        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\nmetalnessFactor = min(metalnessFactor,.75)*(1.-vFx.z);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor = mix(max(roughnessFactor,.28), .12, vFx.z); ${skinOf(model.key) ? 'roughnessFactor=mix(gRough,.12,vFx.z);' : 'roughnessFactor=mix(roughnessFactor,.12,gHorn);'}`)
+        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>\nmetalnessFactor = ${skinOf(model.key) ? 'gMet' : 'min(metalnessFactor,.75)'}*(1.-vFx.z);`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-          if(vDet>.01){ vec3 P=vObj*2.1; vec2 q=(texture2D(tDn,P.zy).xy-.5)*gDw.x+(texture2D(tDn,P.xz).xy-.5)*gDw.y+(texture2D(tDn,P.xy).xy-.5)*gDw.z; vec3 T=normalize(cross(normal,vec3(.03,1.,.01))+1e-4),B=cross(normal,T); normal=normalize(normal+(T*q.x+B*q.y)*1.9*vDet); }`)
+          if(vDet>.01){ vec3 P=vObj*2.1; vec2 q=(texture2D(tDn,P.zy).xy-.5)*gDw.x+(texture2D(tDn,P.xz).xy-.5)*gDw.y+(texture2D(tDn,P.xy).xy-.5)*gDw.z; vec3 T=normalize(cross(normal,vec3(.03,1.,.01))+1e-4),B=cross(normal,T); normal=normalize(normal+(T*q.x+B*q.y)*1.9*vDet); } ${skinOf(model.key) ? 'normal=bumpN(normal,gBump*3.2);' : ''}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           { vec3 vd=normalize(vViewPosition); float fr=pow(1.-clamp(dot(vd,normal),0.,1.),3.); float upn=.3+.7*smoothstep(-.3,.8,dot(normal,normalize((viewMatrix*vec4(-.5,.7,-.55,0.)).xyz))); totalEmissiveRadiance += vGlowC.rgb*vGlowC.a*(min(fr,.42)*upn + .03);
             totalEmissiveRadiance += vec3(1.,.93,.82)*vFx.y*(.10+fr*.9); totalEmissiveRadiance += vec3(.2,.5,.8)*vFx.z*fr*.9;
+            ${skinOf(model.key)?.e ?? ''}
             ${model.key === 'demonlord' ? 'float pu=.7+.3*sin(uTime*1.7+vObj.y*7.); totalEmissiveRadiance += vec3(2.6,.62,.07)*gHot*pu + vec3(.42,.06,.008)*gHorn*pu*.6 + vec3(.30,.20,.42)*fr*.5;' : ''}
             ${model.key === 'colossus' ? 'float pu=.65+.35*sin(uTime*2.1+vObj.y*9.); totalEmissiveRadiance += vec3(.16,1.0,1.9)*gHot*1.5*pu + vec3(.25,.7,1.1)*gHorn*(.10+fr*1.3+.35*pow(n3(vObj*34.),3.));' : ''}
             if(vFx.w>0.) totalEmissiveRadiance += vec3(4.,1.1,.18)*smoothstep(.09,.0,dn-vFx.w)*step(.001,vFx.w)*1.6; }`);
     };
-    mat.customProgramCacheKey = () => 'rig-' + (/^(frost|colossus|storm|demonlord)$/.test(model.key) ? model.key : '') + !!mat.map + !!mat.normalMap;
+    mat.customProgramCacheKey = () => 'rig-' + (/^(frost|colossus|storm|demonlord|anubis)$/.test(model.key) ? model.key : FLESH.test(model.key) ? 'flesh' : '') + !!mat.map + !!mat.normalMap;
     const dep = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
     dep.onBeforeCompile = (s) => {
       hook(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SKIN_PARS).replace('#include <begin_vertex>', `${SKIN_MAT}\nvec3 transformed = (sk*vec4(position+vec3(0.,0.,capeWave(position).x),1.)).xyz;`);
@@ -222,17 +238,25 @@ export class ActorBatch {
     this.mesh = new THREE.InstancedMesh(g, mat, max); this.mesh.customDepthMaterial = dep; this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.mesh.count = 0; this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   }
   /** Lớp viền sáng chỉ hiện ở phần thân bị vật khác che (người chơi sau lưng trùm, sau cột). */
-  xray?: THREE.InstancedMesh;
+  xray?: THREE.InstancedMesh; hull: THREE.InstancedMesh[] = [];
   addXray() {
     const c = this.cape, m = new THREE.ShaderMaterial({ depthFunc: THREE.GreaterDepth, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { uBones: { value: boneTex }, uTm: rigTime, uCape: { value: c } },
       vertexShader: `${SKIN_PARS}\nvarying vec3 vN,vP; void main(){ ${SKIN_MAT} vec4 w=modelViewMatrix*instanceMatrix*(sk*vec4(position+vec3(0.,0.,capeWave(position).x),1.)); vP=w.xyz; vN=normalMatrix*mat3(instanceMatrix)*mat3(sk)*normal; gl_Position=projectionMatrix*w; }`,
-      fragmentShader: 'varying vec3 vN,vP; varying vec4 vFx; void main(){ if(vFx.w>.02) discard; float f=1.-abs(dot(normalize(vN),normalize(vP))); float r=smoothstep(.38,.66,f); gl_FragColor=vec4(mix(vec3(.02,.016,.022),vec3(1.7,1.4,.95),r),mix(.62,1.,r)); }' });
+      fragmentShader: 'varying vec3 vN,vP; varying vec4 vFx; void main(){ if(vFx.w>.02) discard; float f=1.-abs(dot(normalize(vN),normalize(vP))); float r=smoothstep(.38,.66,f); gl_FragColor=vec4(mix(vec3(.02,.016,.022),vec3(1.7,1.4,.95),r),mix(.8,1.,r)); }' });
     this.xray = new THREE.InstancedMesh(this.mesh.geometry, m, this.max); this.xray.instanceMatrix = this.mesh.instanceMatrix; this.xray.frustumCulled = false; this.xray.count = 0; this.xray.renderOrder = 1; this.mesh.renderOrder = 2; return this.xray;
+  }
+  /** Viền ngà trọn thân: vẽ thân phồng thêm vài điểm ảnh, sau quái và trước người chơi, nên luôn còn lại một đường bao kể cả khi bị vây kín. */
+  addHull() {
+    this.hull = ([[9.5, .4, [.012, .009, .012], .8], [5, .5, [1.6, 1.3, .88], 1]] as const).map(([px, order, col, al]) => {
+    const m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide, uniforms: { uBones: { value: boneTex }, uTm: rigTime, uCape: { value: this.cape }, uC: { value: 0 }, uR: { value: new THREE.Vector2(1920, 1080) } },
+      vertexShader: `${SKIN_PARS}\nuniform vec2 uR; void main(){ ${SKIN_MAT} gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*(sk*vec4(position+vec3(0.,0.,capeWave(position).x),1.)); vec3 n=normalize(normalMatrix*mat3(instanceMatrix)*mat3(sk)*normal); gl_Position.xy+=n.xy/max(length(n.xy),.3)*${px.toFixed(1)}/uR*gl_Position.w; }`,
+      fragmentShader: 'uniform float uC; varying vec4 vFx; void main(){ if(vFx.w>.02||uC<.02) discard; gl_FragColor=vec4(' + col.map((x) => x.toFixed(3)).join() + ',uC*' + al.toFixed(2) + '); }' });
+    const h = new THREE.InstancedMesh(this.mesh.geometry, m, 1); h.instanceMatrix = this.mesh.instanceMatrix; h.frustumCulled = false; h.count = 0; h.renderOrder = order; return h; }); return this.hull;
   }
   begin() { this.n = 0; }
   push(m: THREE.Matrix4, row: number, flash: number, freeze: number, dissolve: number, t: number[], g: number[], ga: number, det = 0) {
     if (this.n >= this.max) return; const i = this.n++, k = i * 4; m.toArray(this.mesh.instanceMatrix.array, i * 16);
     this.fx.array.set([row, flash, freeze, dissolve], k); this.tint.array.set([t[0], t[1], t[2], det], k); this.glow.array.set([g[0], g[1], g[2], ga], k);
   }
-  end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (this.xray) { this.xray.count = this.n; this.xray.visible = this.n > 0; } if (this.n) { this.mesh.instanceMatrix.needsUpdate = this.fx.needsUpdate = this.tint.needsUpdate = this.glow.needsUpdate = true; } }
+  end() { this.mesh.count = this.n; this.mesh.visible = this.n > 0; if (this.xray) { this.xray.count = this.n; this.xray.visible = this.n > 0; } for (const h of this.hull) { h.count = Math.min(1, this.n); h.visible = this.n > 0 && (h.material as THREE.ShaderMaterial).uniforms.uC.value > .02; } if (this.n) { this.mesh.instanceMatrix.needsUpdate = this.fx.needsUpdate = this.tint.needsUpdate = this.glow.needsUpdate = true; } }
 }

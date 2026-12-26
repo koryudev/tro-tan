@@ -30,6 +30,17 @@ def body(c):
         J['thigh' + s] = p('hip'); J['calf' + s] = p('kn'); J['foot' + s] = p('an')
     return J
 
+def lerp(k, z):
+    for (a, p), (b, q) in zip(k, k[1:]):
+        if z <= b: return p + (q - p) * (z - a) / (b - a)
+    return k[-1][1]
+def warp(w, v):
+    """Kéo lại tỉ lệ thân: z theo bảng, x theo bề ngang từng tầng, đầu thu nhỏ quanh cổ, vật cầm tay chỉ kéo thẳng."""
+    x, y, z = v; r = w.get('rod'); rod = r and x < r[0] and y < r[1]; Z = lerp(w['z'], z); k = r[2] if rod else lerp(w['x'], z); hz, hs, hw = w['head']
+    if rod: return Vector((x * k, y, Z))
+    if z > hz and abs(x) < hw: Z = lerp(w['z'], hz) + (Z - lerp(w['z'], hz)) * hs; t = min(1, (z - hz) / .05); k = k + (hs - k) * t; y = y * (1 + (hs - 1) * t)
+    return Vector((x * k, y * (1 if z > hz else w.get('y', 1)), Z))
+
 for name, c in CFG.items():
     if only and name not in only: continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -71,11 +82,16 @@ for name, c in CFG.items():
     isl.sort(key=len, reverse=True)
     for g in isl[1:]:
         if len(g) < len(isl[0]) * .04 and not c.get('keep'): bmesh.ops.delete(bm, geom=g, context='VERTS')
+    if c.get('warp'):
+        for v in bm.verts: v.co = warp(c['warp'], v.co)
     tree = BVHTree.FromBMesh(bm); bm.to_mesh(me); bm.free()
     tris = c.get('tris', 6000)
     if len(me.polygons) > tris:
         m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = tris / len(me.polygons); bpy.ops.object.modifier_apply(modifier='d')
     J = c['joints'] if 'joints' in c else body(c)
+    if c.get('warp'):
+        for k, p in J.items():
+            q = warp(c['warp'], (p[0], p[1] if p[1] is not None else 0, p[2])); J[k] = [q.x, q.y if p[1] is not None else None, q.z]
     def mid(x, z, want=None):
         p = Vector((x, -5, z)); segs = []
         for _ in range(40):

@@ -132,7 +132,7 @@ const SUONG_KIEM: Row[] = [
 ];
 
 const LOI_KHACH: Row[] = [
-  ['Roi Sét', 'whip of lightning', 'light', 1, 0, 0, .42, 'slash', 'Chạm một người, đau ba người.', [{ k: 'chain', n: 3, range: 8, v: 'arc' }]],
+  ['Roi Sét', 'whip of lightning', 'light', 1.2, 0, 0, .42, 'slash', 'Chạm một người, đau ba người.', [{ k: 'chain', n: 3, range: 8, v: 'arc' }]],
   ['Lướt Gió', 'wind dash with blue streaks', 'light', .85, 5, 1.8, .12, 'thrust', 'Gió không xin phép.', [{ k: 'dash', d: 7.5, w: 1.5, v: 'light' }]],
   ['Cầu Tĩnh Điện', 'crackling ball lightning', 'light', .4, 9, 1, .5, 'cast', 'Nó đi chậm vì nó không vội.', [{ k: 'proj', n: 1, sp: 4.5, r: 1.6, pierce: 999, life: 3.6, tick: .3, v: 'ball' }]],
   ['Sét Đánh', 'lightning bolt striking ground', 'light', 1.7, 9, 1, .5, 'raise', 'Trời chỉ tay.', [{ k: 'rain', at: 'cur', n: 1, r: 0, hr: 2.4, dur: .15, v: 'bolt' }]],
