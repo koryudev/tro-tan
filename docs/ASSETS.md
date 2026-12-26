@@ -5,7 +5,7 @@ Không có hình, tiếng, logo hay mô hình nào lấy từ trò chơi khác h
 
 | Nhóm | Số lượng | Nguồn | Giấy phép |
 |---|---|---|---|
-| Nhân vật, quái, boss | 33 | Mint free 3D | CC0 |
+| Nhân vật, quái, boss | 34 | Mint free 3D | CC0 |
 | Đồ vật, vũ khí | 29 | Mint free 3D | CC0 |
 | Đồ vật, đá, cây | 12 | Poly Haven | CC0 |
 | Vật liệu mặt | 25 | Poly Haven | CC0 |
@@ -32,6 +32,7 @@ Mô hình gốc không có xương. Dự án tự gắn xương bằng Blender (
 | `models/skelarcher.glb` | Skeleton Archer | [mint.gg/skeleton-archer](https://mint.gg/free-3d-models/skeleton-archer) | CC0 |
 | `models/skelknight.glb` | Female Knight in Armor | [mint.gg/female-knight-in-armor](https://mint.gg/free-3d-models/female-knight-in-armor) | CC0 |
 | `models/werewolf.glb` | Werewolf Creature | [mint.gg/werewolf-creature](https://mint.gg/free-3d-models/werewolf-creature) | CC0 |
+| `models/colossus.glb` | Giant Kaiju Monster | [mint.gg/giant-kaiju-monster](https://mint.gg/free-3d-models/giant-kaiju-monster) | CC0 |
 | `models/golem.glb` | Stone Golem | [mint.gg/stone-golem](https://mint.gg/free-3d-models/stone-golem) | CC0 |
 | `models/mummy.glb` | Mummy | [mint.gg/mummy](https://mint.gg/free-3d-models/mummy) | CC0 |
 | `models/anubis.glb` | Anubis Warrior Character | [mint.gg/anubis-warrior-character](https://mint.gg/free-3d-models/anubis-warrior-character) | CC0 |
