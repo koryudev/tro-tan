@@ -191,6 +191,10 @@ const SKINS: Record<string, { c: string; e?: string }> = {
   flesh: { c: `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)); float w=n3(vObj*9.), f=n3(vObj*34.+w*2.), v0=abs(n3(vObj*vec3(11.,6.,11.)+w*1.3)-.5), v1=abs(n3(vObj*vec3(23.,17.,23.)+f*.5+4.)-.5), cr=abs(n3(vObj*vec3(30.,38.,30.)+w)-.5); float raw=smoothstep(.54,.68,n3(vObj*4.7+2.)*.8+f*.22), dry=smoothstep(.50,.70,n3(vObj*6.3+11.)*.75+f*.3+smoothstep(.42,.12,vObj.y)*.10+smoothstep(.12,.30,abs(vObj.x))*.14);
     float vein=smoothstep(.075,.0,v0)*(1.-raw), crk=smoothstep(.045,.0,cr)*smoothstep(.45,.65,w)*(1.-raw); vec3 skin=mix(vec3(.255,.262,.235),vec3(.135,.125,.125),smoothstep(.3,.7,w))*(.4+l*1.2)*(.8+f*.4); skin=mix(skin,vec3(.07,.05,.085),vein*.5); skin*=1.-.5*crk; vec3 meat=mix(vec3(.062,.017,.018),vec3(.15,.075,.058),smoothstep(.12,.02,v1))*(.6+f*.7); vec3 c=mix(skin,meat,raw); c=mix(c,vec3(.034,.012,.010)*(.7+f),dry*.85);
     diffuseColor.rgb=c; gBump=vein*.006+f*.004-crk*.009-raw*.008+smoothstep(.10,.0,v1)*raw*.008+dry*f*.006; gRough=mix(mix(.74,.30,raw),.66,dry); gMet=0.; }` },
+  // băng vải cũ quấn vòng quanh thân và tay, mép chồng nhau, ố bẩn; chỗ rách lộ da khô đen
+  mummy: { c: `{ vec3 k=diffuseColor.rgb; float l=dot(k,vec3(.33)); float w=n3(vObj*7.), f=n3(vObj*46.), am=smoothstep(.13,.19,abs(vObj.x))*smoothstep(.45,.6,vObj.y); float t=mix(vObj.y+vObj.x*.32*sin(vObj.y*11.)+vObj.z*.12,abs(vObj.x)+vObj.y*.35,am)+(w-.5)*.030; float q=t*31., id=floor(q), e=fract(q); float h=h31(vec3(id,floor(am+.5),3.)), h2=h31(vec3(id,7.,1.));
+    float gap=smoothstep(.60,.68,n3(vObj*5.3+id*.37)*.8+h*.22), edge=smoothstep(.0,.13,e)*smoothstep(1.,.90,e), th=.5+.5*sin((am>.5?vObj.y:vObj.x+vObj.z)*420.+f*4.); vec3 cl=mix(vec3(.33,.285,.21),vec3(.17,.135,.095),smoothstep(.25,.8,w*.6+h2*.5))*(.62+f*.5+th*.10); cl=mix(cl,vec3(.052,.030,.018),smoothstep(.50,.74,n3(vObj*4.1+9.)+smoothstep(.34,.05,vObj.y)*.22)*.8); cl*=mix(.30,1.,edge); vec3 sk=vec3(.040,.030,.025)*(.6+f*.8);
+    diffuseColor.rgb=mix(cl,sk,gap)*(.55+l*.85); gBump=(1.-gap)*(.008*smoothstep(.0,.16,e)-e*.003+th*.0006)+f*.002; gRough=mix(.92,.7,gap); gMet=0.; }` },
 };
 const skinOf = (k: string) => SKINS[FLESH.test(k) ? 'flesh' : k];
 /** Một loại mô hình = một lượt vẽ (cộng một lượt đổ bóng). */
@@ -229,7 +233,7 @@ export class ActorBatch {
             ${model.key === 'colossus' ? 'float pu=.65+.35*sin(uTime*2.1+vObj.y*9.); totalEmissiveRadiance += vec3(.16,1.0,1.9)*gHot*1.5*pu + vec3(.25,.7,1.1)*gHorn*(.10+fr*1.3+.35*pow(n3(vObj*34.),3.));' : ''}
             if(vFx.w>0.) totalEmissiveRadiance += vec3(4.,1.1,.18)*smoothstep(.09,.0,dn-vFx.w)*step(.001,vFx.w)*1.6; }`);
     };
-    mat.customProgramCacheKey = () => 'rig-' + (/^(frost|colossus|storm|demonlord|anubis)$/.test(model.key) ? model.key : FLESH.test(model.key) ? 'flesh' : '') + !!mat.map + !!mat.normalMap;
+    mat.customProgramCacheKey = () => 'rig-' + (/^(frost|colossus|storm|demonlord)$/.test(model.key) || SKINS[model.key] ? model.key : FLESH.test(model.key) ? 'flesh' : '') + !!mat.map + !!mat.normalMap;
     const dep = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
     dep.onBeforeCompile = (s) => {
       hook(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + SKIN_PARS).replace('#include <begin_vertex>', `${SKIN_MAT}\nvec3 transformed = (sk*vec4(position+vec3(0.,0.,capeWave(position).x),1.)).xyz;`);
