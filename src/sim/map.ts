@@ -74,7 +74,7 @@ export function makeLayout(zone: number, seed: number): Layout {
     if (bend) for (const [px, py] of l.pts) paint((x, y) => Math.hypot(x - px, y - py) < l.w / 2, px - l.w, py - l.w, px + l.w, py + l.w);
     else { const ux = (B.x - A.x) / d, uy = (B.y - A.y) / d; paint((x, y) => { const q = (x - A.x) * ux + (y - A.y) * uy; return q > 0 && q < d && Math.abs((x - A.x) * nx + (y - A.y) * ny) < l.w / 2; }, Math.min(A.x, B.x) - l.w, Math.min(A.y, B.y) - l.w, Math.max(A.x, B.x) + l.w, Math.max(A.y, B.y) + l.w); }
   }
-  const L: Layout = { style: Z.style, zone, seed, cell, gw, gh, ox: x0, oy: y0, walk, sdf: sdfOf(walk, gw, gh, cell), bsdf: new Float32Array(0), rooms, links, packs, props, events, start: [0, 0], arena };
+  const L: Layout = { style: Z.style, zone, seed, cell, gw, gh, ox: x0, oy: y0, walk, sdf: sdfOf(walk, gw, gh, cell), bsdf: new Float32Array(0), rooms, links, packs, props, events, start: Z.style === 'town' ? [0, 4.2] : [0, 0], arena };
   L.bsdf = smooth(L.sdf, gw, gh);
   // vật cản: tránh lối đi giữa các phòng
   const onPath = (x: number, y: number, m: number) => links.some((l) => l.pts.some(([a, b]) => Math.hypot(a - x, b - y) < m));
