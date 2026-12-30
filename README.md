@@ -64,7 +64,7 @@ node tools/fps.mjs 40 1920 1080 10        # khung hình khi có 40 quái; cũng 
 - **Kỹ năng là dữ liệu.** Mỗi kỹ năng ghép từ các mảnh như vung, nổ, đạn, lao, gọi quân. Ngọc bổ trợ sửa các mảnh đó, nên đổi được cách đánh chứ không chỉ cộng số.
 - **Hoạt ảnh bẻ thời gian quanh điểm chạm.** Sát thương, tiếng, tia lửa và rung màn hình cùng xảy ra ở một mốc.
 - **Nhiều nhân vật trong một lượt vẽ.** Xương của mọi quái nằm chung một texture, nên đám đông vẫn ít lệnh vẽ.
-- **HTML cho giao diện.** Chữ Việt có dấu sắc nét và không phải kèm phông.
+- **HTML cho giao diện.** Chữ Việt có dấu sắc nét, phông kèm sẵn nên máy nào cũng hiện giống nhau.
 
 ## Dựng lại tài sản
 

@@ -13,6 +13,8 @@
     "e2e": "node tools/e2e.mjs"
   },
   "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.0",
+    "@fontsource/grenze": "^6.0.0",
     "three": "^0.188.0"
   },
   "devDependencies": {

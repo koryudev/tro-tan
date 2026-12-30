@@ -11,9 +11,10 @@ export const RES = { gem: 24, dust: 25, ember: 26, gold: 27, life: 28, mana: 29,
 export const num = (n: number) => { const a = Math.abs(n); return a >= 1e6 ? (n / 1e6).toFixed(a >= 1e7 ? 1 : 2).replace('.', ',') + ' tr' : a >= 1e4 ? (n / 1e3).toFixed(1).replace('.', ',') + 'k' : Math.round(n).toLocaleString('vi-VN'); };
 export const dec = (n: number, d = 1) => n.toFixed(d).replace('.', ',').replace(/,0+$/, '');
 export const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']; export const className = (c: number) => CLASSES[c].name;
+/** Hệ số phóng của giao diện, main.ts đặt theo cỡ cửa sổ; khớp với --uz trong style.css. */ export const UI = { z: 1 };
 const box = () => document.getElementById('tip')!;
 export function tip(e: HTMLElement, f: () => Node | null) { e.addEventListener('pointerenter', (ev) => { const n = f(); if (n) showTip(n, ev.clientX, ev.clientY); }); e.addEventListener('pointermove', (ev) => place(ev.clientX, ev.clientY)); e.addEventListener('pointerleave', hideTip); return e; }
-export function showTip(n: Node, x: number, y: number) { const b = box(); b.replaceChildren(n); b.style.display = 'block'; b.style.maxWidth = 'none'; place(x, y); }
-function place(x: number, y: number) { const b = box(), w = b.offsetWidth, h = b.offsetHeight; b.style.left = Math.max(6, x + 22 + w > innerWidth ? x - w - 18 : x + 22) + 'px'; b.style.top = Math.max(6, Math.min(innerHeight - h - 6, y - 20)) + 'px'; }
+export function showTip(n: Node, x: number, y: number) { const b = box(); b.replaceChildren(n); b.style.display = 'block'; place(x, y); }
+export function place(x: number, y: number) { const b = box(), r = b.getBoundingClientRect(), w = r.width, h = r.height, z = UI.z; b.style.left = Math.max(6, x + 22 + w > innerWidth ? x - w - 18 : x + 22) / z + 'px'; b.style.top = Math.max(6, Math.min(innerHeight - h - 6, y - 20)) / z + 'px'; }
 export const hideTip = () => { box().style.display = 'none'; };
 export const toastAt = (id: string, txt: string, cls = '') => { const p = document.getElementById(id); if (!p) return; const d = el('div', { cls }, txt); p.append(d); while (p.children.length > 6) p.firstChild!.remove(); setTimeout(() => d.remove(), 3900); };
