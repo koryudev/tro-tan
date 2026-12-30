@@ -1,76 +1,109 @@
 # Tro Tàn
 
-ARPG gothic góc nhìn từ trên xuống, chạy trong trình duyệt, không cần cài. Tên tạm.
+Tro Tàn (working title) is a top-down Gothic action RPG that runs in a web browser. The entire game interface is in Vietnamese.
 
-Sáu nhân vật, 180 kỹ năng, 24 ngọc bổ trợ, Vòng Tàn 253 nút, 16 món độc bản, 5 khu, 5 trùm, 4 độ khó. Toàn bộ giao diện là tiếng Việt.
+Choose one of six classes and fight through five zones, each with its own boss. Build your character with 180 skills, 24 support gems, 16 unique items, and **Vòng Tàn**, a passive skill tree with 253 nodes. The game offers four difficulty levels.
 
-## Chạy
+[Gameplay video](docs/screenshots/doan-choi.mp4) · [Screenshots](docs/screenshots)
+
+## Run locally
+
+You'll need Node.js, npm, and a browser with WebGL 2 support. The game has been tested in Google Chrome.
 
 ```bash
 npm install
-npm run dev        # mở đường dẫn Vite in ra, thường là http://localhost:5173
+npm run dev
 ```
 
-Bản đóng gói: `npm run build`, rồi `npm run preview`.
+Open the URL Vite prints in the terminal, usually `http://localhost:5173`. The game saves your progress automatically in `localStorage`. Return to the same URL in the same browser profile to resume your game.
 
-Cần trình duyệt có WebGL 2. Đã thử trên Chrome.
+To preview the production build, run `npm run build` followed by `npm run preview`.
 
-## Điều khiển
+## Controls
 
-| Phím | Việc |
-|---|---|
-| WASD hoặc mũi tên | Di chuyển |
-| Chuột | Ngắm |
-| Chuột trái, chuột phải, Q, E, R, F | Sáu ô kỹ năng |
-| Shift hoặc chuột giữa | Né |
-| 1, 2 | Bình máu, bình mana |
-| Space | Tương tác, đứng dậy sau khi chết |
-| I, K, T, M hoặc Tab | Túi đồ, kỹ năng, Vòng Tàn, bản đồ |
-| Esc | Cài đặt, đóng bảng |
-| Con lăn | Phóng gần, xa |
+| Input | Action |
+| --- | --- |
+| WASD or arrow keys | Move |
+| Mouse | Aim |
+| Left click, right click, Q, E, R, F | Use the six equipped skills |
+| Shift or middle click | Dodge |
+| 1 / 2 | Use a health / mana flask |
+| Space | Interact or revive after death |
+| I or C | Open inventory |
+| K | Open skills |
+| T | Open the passive skill tree (Vòng Tàn) |
+| M or Tab | Open the world map |
+| Esc | Close the current panel or open settings |
+| Mouse wheel | Zoom in or out |
 
-Trò chơi tự lưu vào trình duyệt (`localStorage`). Tải lại trang là chơi tiếp.
+## Testing
 
-## Kiểm thử
+### Type checks and simulation
 
 ```bash
 npm run typecheck
-npm test                                  # luật chơi: sát thương, đồ, Vòng Tàn, lưu và nạp, 180 kỹ năng
-node tools/bot.ts 0 1 5                   # bot chơi không hình: lớp, độ khó, số khu
-npm run build && npm run e2e              # đi trọn vòng bằng chuột phím thật trên bản đóng gói; thêm: số khu, lớp, độ khó
-node tools/skills.mjs /tmp/anh 0,1 1      # dùng từng kỹ năng trong trình duyệt; cần npm run dev -- --port 5199
-node tools/parts.mjs                      # sự kiện, chết, Kết Tàn, lọc đồ, âm thanh; cần cổng 5199
-node tools/fps.mjs 40 1920 1080 10        # khung hình khi có 40 quái; cũng cần cổng 5199
+npm test
+node tools/bot.ts 0 1 5
 ```
 
-`tools/film.mjs` cho bot chơi thật trong trang rồi quay phim hoặc chụp ảnh. `tools/seq.mjs` cắt một đòn thành chuỗi khung.
+The tests cover damage, items, passive skills, saving and loading, and all 180 skills. The bot runs the simulation without graphics. Its first three arguments are the class index, difficulty index, and number of zones.
 
-## Cấu trúc
+### Browser tests
 
-| Thư mục | Nội dung |
-|---|---|
-| `src/data` | Lớp, kỹ năng, ngọc, đồ, quái, khu, Vòng Tàn. Thêm nội dung thường chỉ sửa ở đây |
-| `src/sim` | Luật chơi thuần TypeScript, không biết gì về hình ảnh |
-| `src/view` | Dựng hình three.js: địa hình, nhân vật, hiệu ứng, máy quay, hậu kỳ |
-| `src/ui` | Giao diện HTML/CSS |
-| `src/audio.ts` | Âm thanh và nhạc sinh bằng mã |
-| `tools` | Dựng tài sản, bot, quay phim, đo khung hình |
-| `docs` | Định hướng hình ảnh, nguồn tài sản, ảnh chụp |
-
-## Vì sao chọn bộ này
-
-- **three.js, không dùng engine lớn.** Trò chơi cần tải nhanh qua một đường dẫn và cần tự viết shader cho đòn chém, vùng báo đòn, tro tan. three.js nhẹ và cho can thiệp thẳng vào shader.
-- **Tách luật chơi khỏi hình ảnh.** `src/sim` chạy được trong Node, nên 180 kỹ năng và cả ván chơi kiểm thử được trong vài giây. Hình ảnh chỉ đọc trạng thái và nhận sự kiện.
-- **Kỹ năng là dữ liệu.** Mỗi kỹ năng ghép từ các mảnh như vung, nổ, đạn, lao, gọi quân. Ngọc bổ trợ sửa các mảnh đó, nên đổi được cách đánh chứ không chỉ cộng số.
-- **Hoạt ảnh bẻ thời gian quanh điểm chạm.** Sát thương, tiếng, tia lửa và rung màn hình cùng xảy ra ở một mốc.
-- **Nhiều nhân vật trong một lượt vẽ.** Xương của mọi quái nằm chung một texture, nên đám đông vẫn ít lệnh vẽ.
-- **HTML cho giao diện.** Chữ Việt có dấu sắc nét, phông kèm sẵn nên máy nào cũng hiện giống nhau.
-
-## Dựng lại tài sản
-
-Không cần để chơi. Mô hình gốc không nằm trong repo; nguồn từng thứ ở [docs/ASSETS.md](docs/ASSETS.md).
+The browser tools use Playwright with Google Chrome. To test the production build with keyboard and mouse input, run the following commands.
 
 ```bash
-npm run assets:models          # cần Blender và tệp gốc trong RAW
+npm run build
+npm run e2e
+```
+
+By default, the end-to-end test plays one zone. To play all five, use `npm run e2e -- 5 0 0`. The arguments are the number of zones, class index, and difficulty index, in that order.
+
+For the checks below, start Vite with `npm run dev -- --port 5199` and run the commands in a second terminal.
+
+```bash
+# Exercise every skill for classes 0 and 1 in zone 1 and capture screenshots
+node tools/skills.mjs /tmp/skills 0,1 1
+
+# Check encounters, revival, passive branch links (Kết Tàn), loot filters, and audio
+node tools/parts.mjs
+
+# Measure frame rate with 40 enemies at 1920×1080 for 10 seconds
+mkdir -p /tmp/ref
+node tools/fps.mjs 40 1920 1080 10
+```
+
+Use `tools/film.mjs` to record a bot playing in the browser or take screenshots. Use `tools/seq.mjs` to capture a single attack frame by frame.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `src/data/` | Class, skill, gem, item, enemy, zone, and passive tree definitions |
+| `src/sim/` | Game rules and simulation in TypeScript |
+| `src/view/` | Three.js terrain, characters, effects, camera, and post-processing |
+| `src/ui/` | HTML and CSS interface |
+| `src/audio.ts` | Procedurally generated sound effects and music |
+| `tools/` | Asset processing, bots, gameplay capture, and performance tests |
+| `docs/` | [Art direction](docs/ART-DIRECTION.md), [asset sources](docs/ASSETS.md), and screenshots |
+
+## Design decisions
+
+- **Rendering.** Three.js gives the game direct control over shaders for weapon trails, attack warnings, and drifting ash while keeping the initial download small.
+- **Simulation.** The game rules run independently in Node.js, so tests can exercise all 180 skills and simulate entire runs without rendering a frame. The renderer reads the game state and responds to events.
+- **Skills.** Each skill combines actions such as swings, explosions, projectiles, dashes, and summons. Support gems modify those actions, changing how a skill plays.
+- **Combat timing.** Animations speed up or slow down around the moment of impact so damage, sound, sparks, and camera shake land together.
+- **Crowds.** Enemies share a texture that stores their bone transforms. This lets the renderer draw groups of enemies with fewer draw calls.
+- **Interface.** HTML and bundled fonts keep Vietnamese diacritics sharp and text consistent across devices.
+
+## Rebuild assets
+
+The repository includes the assets needed to play. Rebuilding them is optional and requires the original models, which are stored separately. See [Asset sources](docs/ASSETS.md) for details.
+
+The character build script expects Blender at `/Applications/Blender.app/Contents/MacOS/Blender` on macOS. Set `RAW` to the directory containing the source models. It defaults to `/tmp/dl/raw`. The prop builder reads from `/tmp/dl/raw` and `/tmp/dl/ph` directly.
+
+```bash
+npm run assets:models
+HI=1 npm run assets:models  # High-resolution models for character selection
 node tools/build-props.mjs
 ```
