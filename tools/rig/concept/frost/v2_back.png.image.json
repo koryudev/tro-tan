@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "3f4879d8278c6dda11145b56d909f50c40518e8fa3411dc909c4af97de904d65",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, back of the hair and back of the outfit visible, both arms in the same A-pose as the reference, backs of both boots with heels. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair length and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of hair to soles, complete figure, no crop. Elegant evening-gown level of coverage, neutral pose. Long sleek red hair falls straight down the back to between the shoulder blades, close to the body. The silver cuirass covers the back, the midnight-blue tassets with silver trim cover hips at the side and back, reaching upper thigh over the shorts.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/frost/front2.png"
+    ],
+    "reference_sha256": [
+      "bf77ada05dcf25291d684638d5ee4a333d16ba41c519c426886b10d1f8c4939b"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "b844b4792636d45a238eb2a5c39379b662ca5366d554628a7eef3d16d42becc7"
+  },
+  "visual_review": "required"
+}

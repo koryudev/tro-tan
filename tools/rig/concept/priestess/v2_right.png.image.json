@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "23faf29ca99e5e27843c67f6132d0f8b5f5366ce413e9a542ee44fa09d52d86e",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length SIDE view, strict exact 90 degree profile. Nose and boot toes point to the RIGHT EDGE of the image. One eye, one ear, one arm and one leg visible, hiding the far arm and far leg completely. The near arm hangs straight down at the side of the body, open empty relaxed hand beside the thigh. Not a 3/4 view. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair length and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of hair to soles, complete figure, no crop. Elegant evening-gown level of coverage, neutral pose. Long wavy black hair falls down the back to the waist, close to the body. The corset wraps around the back. The plum velvet skirt has one wide smooth panel across the back from hip to hip, ankle length, gold trim at the hem.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/priestess/front2.png"
+    ],
+    "reference_sha256": [
+      "b091e7fee35a97554b71791f83bf390804ef8b39f8487077c3a8be39e4b3d0be"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "fda8321807f0b0297375305bbf2854cd544bf6dd98d9eba9a7ab8863c6d0a7ae"
+  },
+  "visual_review": "required"
+}

@@ -1,0 +1,52 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/face/priestess.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: a pale young adult sorceress, calm stern look, clean dark eyebrows, well-defined pale blue-violet irises with dark pupils, dark eyeliner, straight nose with clear nostrils, deep red lips, a small faint violet flame mark on the forehead. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+   "references": [
+    "tools/rig/face/priestess_ref.png"
+   ],
+   "postprocess": {
+    "mode": "cover",
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  },
+  {
+   "output": "tools/rig/face/storm.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: a dark elf adult man, dusty violet-grey skin, stern look, sharp dark eyebrows under white hair, narrow eyes with bright pale-silver irises and dark pupils, defined straight nose with nostrils, defined closed grey-violet lips, clear jaw and cheekbones. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+   "references": [
+    "tools/rig/face/storm_ref.png"
+   ],
+   "postprocess": {
+    "mode": "cover",
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  },
+  {
+   "output": "tools/rig/face/frost.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: an adult elf woman warrior, calm determined look, clean reddish-brown eyebrows, well-defined ice-grey irises with dark pupils looking straight ahead, fine eyelashes, straight nose with clear nostrils, natural rose lips. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+   "references": [
+    "tools/rig/face/frost_ref.png"
+   ],
+   "postprocess": {
+    "mode": "cover",
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  }
+ ]
+}

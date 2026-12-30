@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "4a7aabf3d89b587a048b289856e99a13cdfc2a4ce2b07b850989447700a5b3b3",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length SIDE view, strict exact 90 degree profile. Nose and boot toes point to the LEFT EDGE of the image. One eye, one ear, one arm and one leg visible, hiding the far arm and far leg completely. The near arm hangs straight down at the side of the body, open empty relaxed hand beside the thigh. Not a 3/4 view. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair length and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of hair to soles, complete figure, no crop. Elegant evening-gown level of coverage, neutral pose. Long sleek red hair falls straight down the back to between the shoulder blades, close to the body. The silver cuirass covers the back, the midnight-blue tassets with silver trim cover hips at the side and back, reaching upper thigh over the shorts.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/frost/front2.png"
+    ],
+    "reference_sha256": [
+      "bf77ada05dcf25291d684638d5ee4a333d16ba41c519c426886b10d1f8c4939b"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "a56fa593b62563896eec9ce436eece27b9798e7a38e7fe7301db285219899ca5"
+  },
+  "visual_review": "required"
+}

@@ -1,0 +1,37 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/face2/storm.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Restore the attached low-resolution crop to a crisp, highly detailed image of the SAME adult man character: identical framing, head size, hair outline, face outline, eyes, brows, nose, lips and ornaments at exactly the same pixel positions, so the result overlays the reference one to one. Add sharp irises with small catchlights, natural eyelashes, natural lips, fine natural skin texture and fine hair strands. Flat even albedo lighting, no cast shadows. Plain white background. Realistic painterly dark-fantasy game character. No text. Fully original design, not based on any existing game or franchise.",
+   "references": [
+    "tools/rig/face2/storm_ref.png"
+   ],
+   "postprocess": {
+    "mode": "cover",
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  },
+  {
+   "output": "tools/rig/face2/hunter.png",
+   "aspect_ratio": "1:1",
+   "prompt": "Restore the attached low-resolution crop to a crisp, highly detailed image of the SAME adult man character: identical framing, head size, hair outline, face outline, eyes, brows, nose, lips and ornaments at exactly the same pixel positions, so the result overlays the reference one to one. Add sharp irises with small catchlights, natural eyelashes, natural lips, fine natural skin texture and fine hair strands. Flat even albedo lighting, no cast shadows. Plain white background. Realistic painterly dark-fantasy game character. No text. Fully original design, not based on any existing game or franchise.",
+   "references": [
+    "tools/rig/face2/hunter_ref.png"
+   ],
+   "postprocess": {
+    "mode": "cover",
+    "size": [
+     1024,
+     1024
+    ]
+   }
+  }
+ ]
+}

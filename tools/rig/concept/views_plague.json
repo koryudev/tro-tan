@@ -1,0 +1,31 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/concept/plague/v2_left.png",
+   "aspect_ratio": "3:4",
+   "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length SIDE view, strict exact 90 degree profile. Face and boot toes point to the LEFT EDGE of the image. One arm and one leg visible, hiding the far arm and far leg completely. The near arm hangs straight down at the side of the body, open empty relaxed hand beside the thigh. Not a 3/4 view. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. The shoulder capelet covers the upper back, the long black coat ends at mid-shin with one centre back vent.",
+   "references": [
+    "tools/rig/concept/plague/front2.png"
+   ]
+  },
+  {
+   "output": "tools/rig/concept/plague/v2_back.png",
+   "aspect_ratio": "3:4",
+   "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, both arms in the same A-pose as the reference, backs of both boots visible. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. The shoulder capelet covers the upper back, the long black coat ends at mid-shin with one centre back vent.",
+   "references": [
+    "tools/rig/concept/plague/front2.png"
+   ]
+  },
+  {
+   "output": "tools/rig/concept/plague/v2_right.png",
+   "aspect_ratio": "3:4",
+   "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length SIDE view, strict exact 90 degree profile. Face and boot toes point to the RIGHT EDGE of the image. One arm and one leg visible, hiding the far arm and far leg completely. The near arm hangs straight down at the side of the body, open empty relaxed hand beside the thigh. Not a 3/4 view. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. The shoulder capelet covers the upper back, the long black coat ends at mid-shin with one centre back vent.",
+   "references": [
+    "tools/rig/concept/plague/front2.png"
+   ]
+  }
+ ]
+}

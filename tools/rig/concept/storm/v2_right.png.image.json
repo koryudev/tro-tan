@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "ac4b7bc531e62b99d49064be534bc5a3d9b4a16c7ccc13fa2eaedd1a1b8c5bdb",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length SIDE view, strict exact 90 degree profile. Face and boot toes point to the RIGHT EDGE of the image. One arm and one leg visible, hiding the far arm and far leg completely. The near arm hangs straight down at the side of the body, open empty relaxed hand beside the thigh. Not a 3/4 view. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. Long straight silver-white hair falls down the back to between the shoulder blades, close to the body.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/storm/front2.png"
+    ],
+    "reference_sha256": [
+      "f975c32811d19867f71777a02323b8943d43e3c5a51b9f0bc683844b23ee37e4"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "04b4ef476c403d58d84c8b50cc3a73a6841eb97828dbcb5641d6e28ca2e26211"
+  },
+  "visual_review": "required"
+}

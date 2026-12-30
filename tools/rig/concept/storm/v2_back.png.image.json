@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "6f61bf1d84ed227848b083a93310d780f76abaea6d7e0ac9a5f2b94dbb433ef7",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, both arms in the same A-pose as the reference, backs of both boots visible. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. Long straight silver-white hair falls down the back to between the shoulder blades, close to the body.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/storm/front2.png"
+    ],
+    "reference_sha256": [
+      "f975c32811d19867f71777a02323b8943d43e3c5a51b9f0bc683844b23ee37e4"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "fa99b3bf9bc8d08a64b36ebc9265a5b1d931490dfbb96b29c1aca04d5f1f4830"
+  },
+  "visual_review": "required"
+}

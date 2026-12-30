@@ -5,8 +5,10 @@ Không có hình, tiếng, logo hay mô hình nào lấy từ trò chơi khác h
 
 | Nhóm | Số lượng | Nguồn | Giấy phép |
 |---|---|---|---|
-| Nhân vật, quái, boss | 34 | Mint free 3D | CC0 |
+| Sáu nhân vật người chơi | 6 | Tự dựng (ảnh vẽ + Pixal3D) | của dự án |
+| Quái, boss, người làng | 28 | Mint free 3D | CC0 |
 | Đồ vật, vũ khí | 29 | Mint free 3D | CC0 |
+| Trượng lửa, gậy đầu quạ, nỏ tay | 3 | Tự dựng (ảnh vẽ + Pixal3D) | của dự án |
 | Đồ vật, đá, cây | 12 | Poly Haven | CC0 |
 | Vật liệu mặt | 25 | Poly Haven | CC0 |
 | Ánh sáng môi trường (HDRI) | 4 | Poly Haven | CC0 |
@@ -22,12 +24,12 @@ Mô hình gốc không có xương. Dự án tự gắn xương bằng Blender (
 
 | Tệp | Tên gốc | Nguồn | Giấy phép |
 |---|---|---|---|
-| `models/knight.glb` | Armored Skeleton Knight | [mint.gg/armored-skeleton-knight](https://mint.gg/free-3d-models/armored-skeleton-knight) | CC0 |
-| `models/frost.glb` | Female Elf Warrior | [mint.gg/female-elf-warrior](https://mint.gg/free-3d-models/female-elf-warrior) | CC0 |
-| `models/priestess.glb` | Female Sorceress | [mint.gg/female-sorceress](https://mint.gg/free-3d-models/female-sorceress) | CC0 |
-| `models/storm.glb` | Dark Elf Warrior | [mint.gg/dark-elf-warrior](https://mint.gg/free-3d-models/dark-elf-warrior) | CC0 |
-| `models/hunter.glb` | Vampire Hunter | [mint.gg/vampire-hunter](https://mint.gg/free-3d-models/vampire-hunter) | CC0 |
-| `models/plague.glb` | Plague Doctor Character | [mint.gg/plague-doctor-character](https://mint.gg/free-3d-models/plague-doctor-character) | CC0 |
+| `models/knight.glb`, `models/hi/knight.glb` | Thiết Tang | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
+| `models/frost.glb`, `models/hi/frost.glb` | Sương Kiếm | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
+| `models/priestess.glb`, `models/hi/priestess.glb` | Hỏa Tế | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
+| `models/storm.glb`, `models/hi/storm.glb` | Lôi Khách | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
+| `models/hunter.glb`, `models/hi/hunter.glb` | Dạ Liệp | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
+| `models/plague.glb`, `models/hi/plague.glb` | Dịch Sư | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/`), dựng 3D bằng Pixal3D, làm sạch bằng `tools/rig/gen.py` | của dự án |
 | `models/skeleton.glb` | Skeleton Warrior | [mint.gg/skeleton-warrior](https://mint.gg/free-3d-models/skeleton-warrior) | CC0 |
 | `models/skelarcher.glb` | Skeleton Archer | [mint.gg/skeleton-archer](https://mint.gg/free-3d-models/skeleton-archer) | CC0 |
 | `models/skelknight.glb` | Female Knight in Armor | [mint.gg/female-knight-in-armor](https://mint.gg/free-3d-models/female-knight-in-armor) | CC0 |
@@ -90,6 +92,9 @@ Mô hình gốc không có xương. Dự án tự gắn xương bằng Blender (
 | `props/w_long.glb` | Medieval Longsword | [mint.gg/medieval-longsword](https://mint.gg/free-3d-models/medieval-longsword) | CC0 |
 | `props/w_scimitar.glb` | Scimitar | [mint.gg/scimitar](https://mint.gg/free-3d-models/scimitar) | CC0 |
 | `props/w_staff.glb` | Wizard Staff | [mint.gg/wizard-staff](https://mint.gg/free-3d-models/wizard-staff) | CC0 |
+| `props/w_fire.glb` | Trượng lửa của Hỏa Tế | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/vukhi/`), dựng 3D bằng Pixal3D, `tools/rig/prop.py` | của dự án |
+| `props/w_cane.glb` | Gậy đầu quạ của Dịch Sư | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/vukhi/`), dựng 3D bằng Pixal3D, `tools/rig/prop.py` | của dự án |
+| `props/w_xbow.glb` | Nỏ tay của Dạ Liệp | tự dựng: vẽ bằng ChatGPT Image Gen (`tools/rig/concept/vukhi/`), dựng 3D bằng Pixal3D, `tools/rig/prop.py` | của dự án |
 
 ## Đồ vật từ Poly Haven
 
@@ -130,7 +135,7 @@ Tạo trên máy bằng ChatGPT Image Gen trong gói đang có, không phát sin
 
 ## Phông chữ
 
-Không kèm phông. Giao diện dùng phông có sẵn của hệ điều hành (Baskerville, Palatino, Avenir Next, dự phòng Times New Roman, sans-serif).
+Kèm hai phông qua gói `@fontsource`, giấy phép SIL OFL 1.1: **Grenze** cho tên riêng và tiêu đề, **Be Vietnam Pro** cho chữ đọc và số. Chọn phông mới thì thử trước các chữ dấu chồng như Tế, Tễ, Tể, Trầm: nhiều phông trang trí vẽ chúng gần giống nhau.
 
 ## Thư viện mã
 

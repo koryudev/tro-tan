@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/concept/vukhi/xbow_under.png",
+   "aspect_ratio": "3:4",
+   "references": [
+    "tools/rig/concept/vukhi/xbow_front.png"
+   ],
+   "prompt": "Museum catalogue photo-style render of the same antique wooden object as in the attached reference, turned over so we see its plain UNDERSIDE: a smooth dark walnut beam with silver vine inlay, the same iron curved arms left and right near the top, the same cord, the same leather-wrapped handle and iron end cap at the bottom, one small curved iron lever in the middle of the beam. Nothing lies on the beam. Identical outline, size and position to the reference. Orthographic view, upright and centred, flat even light, pure white background, no shadow, no text."
+  }
+ ]
+}

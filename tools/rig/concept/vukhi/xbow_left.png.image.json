@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "4248aaa0b76010f96564c867290b6533e15d2d2a1149ba479f73215d12b2b31b",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees: muzzle still pointing UP, the thin edge of the bow limbs seen end-on, the top deck with the bolt facing the LEFT edge of the image, trigger and curved pistol grip pointing to the RIGHT edge. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/vukhi/xbow_front.png"
+    ],
+    "reference_sha256": [
+      "a50e15608076aad41ba0f47cbe7d47e3fef9e6a24ca28afc330e088e87dc1893"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "6a4818db23c175cfc273a5682d7606a6320c87574c41cb0a6c751c0c89f5d0d0"
+  },
+  "visual_review": "required"
+}

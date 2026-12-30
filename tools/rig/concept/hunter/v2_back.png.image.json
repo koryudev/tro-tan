@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "92dece6e7b97b9be3cf86ddcc77b67f8585616004ace6f0657e9331234679eae",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, both arms in the same A-pose as the reference, backs of both boots visible. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. The brown coat has a split tail at the back ending at the knee.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/hunter/front2.png"
+    ],
+    "reference_sha256": [
+      "bd7fb2322339dc958742f57da9c6bcb972793f4afe7b693199a197396d7cb919"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "6edc07564a739f8014aab89dc8d72fea2c9b306d43008e41b94aa5ea9361cfa2"
+  },
+  "visual_review": "required"
+}

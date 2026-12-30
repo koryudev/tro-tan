@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "af4780a86604127de78735dd3f7256d9eeb3019c8df88add6d0695bb86ba596b",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees: the raven beak of the handle points to the LEFT edge of the image. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "9:16",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/vukhi/cane_front.png"
+    ],
+    "reference_sha256": [
+      "4019a446211e2fed33fa3d19c555c12b4968407a67f200c67e0792e3808fce17"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 941,
+    "height": 1672,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "6d189645dff382fa9cc99a4992c3a25ffa4cedb35ef45d9042165a891ebd011c"
+  },
+  "visual_review": "required"
+}

@@ -3,21 +3,26 @@
 const S = (o) => Object.fromEntries(Object.entries(o).flatMap(([k, [x, y, z]]) => (k.endsWith('_') ? [[k + 'l', [x, y, z]], [k + 'r', [-x, y, z]]] : [[k, [x, y, z]]])));
 const W = (n, p, a, b, t) => [[n + '_1_l', p, a, b], [n + '_2_l', n + '_1_l', b, t], [n + '_1_r', p, [-a[0], a[1], a[2]], [-b[0], b[1], b[2]]], [n + '_2_r', n + '_1_r', [-b[0], b[1], b[2]], [-t[0], t[1], t[2]]]];
 const T = (n, p, ...pts) => pts.slice(0, -1).map((a, i) => [`${n}_${i + 1}`, i ? `${n}_${i}` : p, a, pts[i + 1]]);
+// Sáu lớp nhân vật tự dựng (vẽ → Pixal3D → gen.py), đều đứng dáng chữ A, tay không. Vạt váy, tà áo gắn vào sáu cột xương vải quanh hông (rig.py: kilt); ngón tay cuộn sẵn quanh cán vũ khí.
+const KC = { fl: 35, l: 90, bl: 145, fr: -35, r: -90, br: -145 };
+const HERO = (o) => Object.fromEntries(Object.entries(o).map(([k, c]) => {
+  const ex = [], K = c.kilt; if (c.hair) ex.push(...T('cape', 'head', ...c.hair.map(([y, z]) => [0, y, z])));
+  if (K) { const zt = c.hip[1] + .01, zm = (zt + K.hem) / 2; for (const [n, d] of Object.entries(KC)) { const a = d * Math.PI / 180, P = (r, z) => [+(Math.sin(a) * r).toFixed(4), +(-Math.cos(a) * r).toFixed(4), z]; const w = 1 + (zt - K.hem) * .9; ex.push([`k${n}_1`, 'pelvis', P(K.r, zt), P(K.r * (1 + w) / 2, zm)], [`k${n}_2`, `k${n}_1`, P(K.r * (1 + w) / 2, zm), P(K.r * w, K.hem)]); } }
+  const [ex_, ez] = c.el, [hx, hz] = c.ha, L = Math.hypot(hx - ex_, hz - ez), d = [(hx - ex_) / L, 0, (hz - ez) / L];
+  const curl = [1, -1].map((g) => ({ p: [g * (hx + d[0] * .042), null, hz + d[2] * .042], d: [g * d[0], 0, d[2]], n: [g * d[2], 0, -d[0]], len: .05, ang: 2, w: .03 }));
+  return [k, { src: 'gen/' + k, tris: 40000, curl, ...c, extra: ex }];
+}));
 const C = {
-  knight: { src: 'armored-skeleton-knight', tris: 17000, c: .035, pel: .5, spi: .58, che: .69, nec: .835, hea: .87, sh: [.125, .8], el: [.172, .635], ha: [.205, .515], hip: [.062, .49], kn: [.092, .3], an: [.128, .07],
-    del: [{ x: [-.6, -.125], z: [0, .455], y: [-.6, .12] }, { x: [-.6, -.132], z: [.3, .56], y: [.075, .6] }], mirrorArm: { x: [-.6, -.105], y: [-.6, .13], z: [.3, .74] }, extra: T('cape', 'spine_03', [.035, .17, .74], [.035, .19, .55], [.035, .2, .36], [.035, .2, .12]) },
-  frost: { src: 'female-elf-warrior', tris: 17000, c: .09, pel: .54, spi: .61, che: .71, nec: .85, hea: .885, sh: [.095, .815], el: [.158, .64], ha: [.185, .55], hip: [.05, .53], kn: [.073, .335], an: [.095, .075],
-    del: [{ x: [-.4, -.118], z: [0, .49] }], extra: T('cape', 'spine_03', [.09, .075, .76], [.09, .1, .55], [.09, .12, .34], [.09, .13, .12]) },
-  priestess: { src: 'female-sorceress', tris: 17000, pel: .51, spi: .58, che: .69, nec: .83, hea: .865, sh: [.09, .775], el: [.15, .655], ha: [.205, .685], elL: [.155, .66], haL: [.21, .7], hip: [.045, .5], kn: [.04, .28], an: [.035, .07],
-    rigid: [{ b: 'hand_r', x: [-.6, -.15], y: [-.6, -.115], z: [.3, .62] }, { b: 'hand_r', x: [-.6, -.17], y: [-.6, -.095], z: [0, .32] }, { b: 'hand_r', x: [-.6, -.17], z: [.72, 1.1] }], extra: T('cape', 'pelvis', [0, .06, .45], [0, .1, .28], [0, .15, .08]) },
-  storm: { src: 'dark-elf-warrior', tris: 17000, pel: .55, spi: .62, che: .72, nec: .84, hea: .87, sh: [.125, .805], el: [.15, .65], ha: [.172, .545], elL: [.205, .68], haL: [.125, .605], hip: [.065, .53], kn: [.105, .3], an: [.15, .07],
-    del: [{ x: [-.6, -.2], z: [0, .5] }, { x: [.155, .6], z: [.4, .575] }], extra: T('cape', 'head', [0, .06, .9], [0, .07, .76], [0, .08, .6]) },
-  hunter: { src: 'vampire-hunter', tris: 17000, c: .062, pel: .52, spi: .6, che: .71, nec: .84, hea: .875, sh: [.13, .8], el: [.172, .655], ha: [.197, .55], elL: [.19, .65], haL: [.222, .55], hip: [.06, .5], kn: [.09, .29], an: [.115, .08],
-    rigid: [{ b: 'hand_r', y: [-.6, -.055], z: [.28, .52] }], extra: T('cape', 'pelvis', [.062, .1, .46], [.062, .12, .3], [.062, .14, .15]) },
-  plague: { src: 'plague-doctor-character', tris: 17000, pel: .5, spi: .58, che: .69, nec: .84, hea: .875, sh: [.115, .77], el: [.145, .645, -.02], ha: [.155, .635, -.1], elL: [.175, .63], haL: [.175, .51], hip: [.05, .48], kn: [.07, .28], an: [.1, .08],
-    rigid: [{ b: 'hand_r', y: [-.6, -.095], z: [0, .6] }], extra: T('cape', 'pelvis', [0, .08, .44], [0, .1, .32], [0, .12, .19]) },
-  skeleton: { src: 'skeleton-warrior', cut: .05, c: -.005, pel: .54, spi: .62, che: .74, nec: .835, hea: .87, y: { pel: .06, spi: .07, che: .05, nec: 0, hea: -.05 }, sh: [.125, .79], el: [.17, .67], ha: [.245, .52], hip: [.07, .51], kn: [.135, .3], an: [.18, .085],
-    rigid: [{ b: 'hand_r', x: [-.6, -.262], z: [.4, .7] }, { b: 'lowerarm_l', x: [.105, .6], z: [.34, .76], y: [-.6, .04] }] },
+  ...HERO({
+    knight: { pel: .52, spi: .6, che: .71, nec: .82, hea: .85, sh: [.11, .79], el: [.165, .675], ha: [.215, .56], hip: [.06, .5], kn: [.08, .33], an: [.1, .07], kilt: { cut: [.56, .5, .46, .44, .4], hem: .35, r: .07, solid: 1 /* tấm giáp dính vải: không cắt rời */ } },
+    priestess: { pel: .55, spi: .63, che: .74, nec: .84, hea: .87, sh: [.1, .805], el: [.137, .685], ha: [.186, .55], hip: [.05, .53], kn: [.07, .33], an: [.075, .07], hair: [[.055, .9], [.1, .76], [.1, .64]], paint: [{ z: [.582, .735], x: .078, lum: .2, rgb: [.115, .11, .105] }] /* lưng áo nịt dưới tóc */, kilt: { cut: [.56, .52, .48, .44, .4], hem: .08, r: .07, bare: [.3, .46] /* đoạn chân trần: chỗ không phải màu da là lót váy */ } },
+    frost: { pel: .56, spi: .635, che: .74, nec: .845, hea: .875, sh: [.092, .815], el: [.13, .69], ha: [.178, .56], hip: [.05, .545], kn: [.07, .335], an: [.083, .075], hair: [[.055, .92], [.08, .82], [.085, .72]], kilt: { cut: [.52, .5], hem: .49, r: .07 } },
+    storm: { pel: .52, spi: .6, che: .71, nec: .84, hea: .87, sh: [.115, .805], el: [.148, .675], ha: [.19, .53], hip: [.06, .5], kn: [.07, .32], an: [.09, .07], hair: [[.055, .92], [.085, .82], [.09, .73]] },
+    hunter: { pel: .51, spi: .59, che: .7, nec: .83, hea: .86, sh: [.11, .79], el: [.15, .67], ha: [.2, .535], hip: [.058, .49], kn: [.075, .29], an: [.095, .065], kilt: { cut: [.46, .44, .42, .38], hem: .28, r: .07 } },
+    plague: { dark: 1 /* áo tối toàn thân */, pel: .51, spi: .59, che: .7, nec: .84, hea: .865, sh: [.095, .8], el: [.145, .675], ha: [.2, .54], hip: [.055, .49], kn: [.07, .3], an: [.085, .07], kilt: { cut: [.52, .48, .44], hem: .22, r: .07 } },
+  }),
+  skeleton: { src: 'skeleton-warrior', unweb: 1, cut: .05, c: -.005, pel: .54, spi: .62, che: .74, nec: .835, hea: .87, y: { pel: .06, spi: .07, che: .05, nec: 0, hea: -.05 }, sh: [.125, .79], el: [.17, .67], ha: [.245, .52], hip: [.07, .51], kn: [.135, .3], an: [.18, .085],
+    rigid: [{ b: 'hand_r', x: [-.6, -.262], z: [.4, .7] }, { b: 'lowerarm_l', x: [.105, .6], z: [.34, .76], y: [-.6, .04] }, { b: 'lowerarm_l', x: [.165, .6], z: [.3, .66] }] },
   skelarcher: { src: 'skeleton-archer', cut: .075, c: -.005, pel: .55, spi: .63, che: .73, nec: .84, hea: .865, y: { pel: .01, spi: .03, che: .03, nec: 0, hea: -.03 }, sh: [.115, .78], el: [.235, .7], ha: [.125, .64, -.1], elL: [.175, .65, -.1], haL: [.225, .54, -.27], hip: [.07, .52], kn: [.105, .3], an: [.132, .11],
     del: [{ x: [-.1, .16], y: [-.6, -.11], z: [.45, .7] }], keep: 1, rigid: [{ b: 'hand_l', x: [.07, .6], y: [-.6, -.13], z: [0, .47] }, { b: 'hand_l', x: [.07, .6], y: [-.6, -.13], z: [.57, 1.1] }] },
   skelknight: { src: 'female-knight-in-armor', tris: 7000, pel: .52, spi: .6, che: .71, nec: .83, hea: .865, sh: [.12, .77], el: [.145, .63], ha: [.155, .54], hip: [.055, .5], kn: [.07, .31], an: [.09, .06], del: [{ x: [-.6, -.118], z: [0, .4] }] },

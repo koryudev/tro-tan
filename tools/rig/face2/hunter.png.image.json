@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "5fb9636bcea8e2786ad36717e34c7def08adaa7d7df3175c89a3f77ca1a8eee7",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Restore the attached low-resolution crop to a crisp, highly detailed image of the SAME adult man character: identical framing, head size, hair outline, face outline, eyes, brows, nose, lips and ornaments at exactly the same pixel positions, so the result overlays the reference one to one. Add sharp irises with small catchlights, natural eyelashes, natural lips, fine natural skin texture and fine hair strands. Flat even albedo lighting, no cast shadows. Plain white background. Realistic painterly dark-fantasy game character. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face2/hunter_ref.png"
+    ],
+    "reference_sha256": [
+      "58258574b77fdacca22204fe17b7ed6edabdd6016a70b3622c6db50666b9ce99"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "1a014443d9b614a821c28fa3c4ef7148038e4a01f4015ac1e51a9a03eca30d31"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "959a0659b401f77c07a872c1e6fcc7b88a502171e953e6062efca33f4b9821ba"
+  }
+}

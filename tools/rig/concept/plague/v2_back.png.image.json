@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "caa93b7459a7a9b5ff84e4a3fb891c58c896ecc8465675e8589f3f4c30484da8",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, both arms in the same A-pose as the reference, backs of both boots visible. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. The shoulder capelet covers the upper back, the long black coat ends at mid-shin with one centre back vent.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/plague/front2.png"
+    ],
+    "reference_sha256": [
+      "0afe1d8e28fceb7161df803b9dbf619a14e9d2ce84408c9133fd34648f2e23b5"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "fcb99d26fa7c7b86bb221d0a9c5e9eedd4bc47da8f65208d6497496cacf59be0"
+  },
+  "visual_review": "required"
+}

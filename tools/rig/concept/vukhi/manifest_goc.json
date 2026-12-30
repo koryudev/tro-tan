@@ -1,0 +1,55 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/concept/vukhi/xbow_left.png",
+   "aspect_ratio": "3:4",
+   "references": [
+    "tools/rig/concept/vukhi/xbow_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees: muzzle still pointing UP, the thin edge of the bow limbs seen end-on, the top deck with the bolt facing the LEFT edge of the image, trigger and curved pistol grip pointing to the RIGHT edge. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  },
+  {
+   "output": "tools/rig/concept/vukhi/xbow_back.png",
+   "aspect_ratio": "3:4",
+   "references": [
+    "tools/rig/concept/vukhi/xbow_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: underside, seen from behind, 180 degrees: trigger and pistol grip visible facing the camera. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  },
+  {
+   "output": "tools/rig/concept/vukhi/cane_left.png",
+   "aspect_ratio": "9:16",
+   "references": [
+    "tools/rig/concept/vukhi/cane_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees: the raven beak of the handle points to the LEFT edge of the image. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  },
+  {
+   "output": "tools/rig/concept/vukhi/cane_back.png",
+   "aspect_ratio": "9:16",
+   "references": [
+    "tools/rig/concept/vukhi/cane_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: rear view, 180 degrees: back of the raven skull visible, no beak. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  },
+  {
+   "output": "tools/rig/concept/vukhi/staff_left.png",
+   "aspect_ratio": "9:16",
+   "references": [
+    "tools/rig/concept/vukhi/staff_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees, same silhouette. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  },
+  {
+   "output": "tools/rig/concept/vukhi/staff_back.png",
+   "aspect_ratio": "9:16",
+   "references": [
+    "tools/rig/concept/vukhi/staff_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: rear view, 180 degrees. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  }
+ ]
+}

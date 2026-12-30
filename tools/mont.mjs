@@ -1,0 +1,2 @@
+// node tools/mont.mjs ra.jpg a.jpg b.jpg …  -- ghép ảnh cạnh nhau
+import sharp from 'sharp'; const [o, ...L] = process.argv.slice(2); const M = await Promise.all(L.map((f) => sharp(f).metadata())); let x = 0; const c = L.map((input, i) => { const r = { input, left: x, top: 0 }; x += M[i].width + 6; return r; }); await sharp({ create: { width: x, height: Math.max(...M.map((m) => m.height)), channels: 3, background: '#000' } }).composite(c).jpeg({ quality: 88 }).toFile(o);

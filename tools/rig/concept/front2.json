@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/concept/priestess/front2.png",
+   "aspect_ratio": "3:4",
+   "prompt": "Redesign the outfit of the SAME adult woman in the attached reference: keep her exact face, hair, body proportions, A-pose, framing, camera, scale and pure white background. Full-body character modelling sheet, FRONT VIEW ONLY, one figure, whole body from hair to soles, flat even studio lighting, no cast shadow. Arms straight about 40 degrees from the body, EMPTY HANDS, clear white gap between legs and between arms and torso. High-end dark-fantasy action RPG hero, realistic painterly materials. No parts touching or merging, no cape, no floating ribbons, no loose straps. Glamorous and elegant like a red-carpet evening gown crossed with battle attire: some bare skin but tasteful, not lingerie, no underwear look, bust and hips fully covered, neutral confident pose. No text. Fully original design, not based on any existing game or franchise. New outfit: off-the-shoulder deep plum velvet bodice with a modest sweetheart neckline and gold filigree edge, bare shoulders, collarbones and upper arms, a black choker with a glowing ember gem, sculpted black leather corset with gold filigree, separate fitted plum velvet sleeves from mid upper arm to wrist with gold cuffs, long plum velvet skirt panels at front centre, both sides and back with two high side-front slits showing the bare legs from mid thigh to knee, opaque black fitted shorts beneath, knee-high black heeled boots with gold trim. Both legs read separately.",
+   "references": [
+    "tools/rig/concept/priestess/front.png"
+   ]
+  },
+  {
+   "output": "tools/rig/concept/frost/front2.png",
+   "aspect_ratio": "3:4",
+   "prompt": "Redesign the outfit of the SAME adult woman in the attached reference: keep her exact face, hair, body proportions, A-pose, framing, camera, scale and pure white background. Full-body character modelling sheet, FRONT VIEW ONLY, one figure, whole body from hair to soles, flat even studio lighting, no cast shadow. Arms straight about 40 degrees from the body, EMPTY HANDS, clear white gap between legs and between arms and torso. High-end dark-fantasy action RPG hero, realistic painterly materials. No parts touching or merging, no cape, no floating ribbons, no loose straps. Glamorous and elegant like a red-carpet evening gown crossed with battle attire: some bare skin but tasteful, not lingerie, no underwear look, bust and hips fully covered, neutral confident pose. No text. Fully original design, not based on any existing game or franchise. New outfit: sleek polished silver cuirass sculpted to the waist and engraved with frost patterns, with a modest open neckline showing the collarbones, slim silver pauldrons sitting off the shoulder, bare upper arms, silver vambraces with midnight-blue fabric from below the elbow to the wrist, dark leather belt with silver buckle, fitted midnight-blue shorts covered by short split midnight-blue and silver hip tassets reaching upper thigh, bare thighs, silver plated over-the-knee heeled boots. Both legs read separately.",
+   "references": [
+    "tools/rig/concept/frost/front.png"
+   ]
+  }
+ ]
+}

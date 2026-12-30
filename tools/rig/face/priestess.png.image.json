@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "76d5b7761b7b03e6f6bda861f31f890b910320c559b3b1d50d746038781edb72",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: a pale young adult sorceress, calm stern look, clean dark eyebrows, well-defined pale blue-violet irises with dark pupils, dark eyeliner, straight nose with clear nostrils, deep red lips, a small faint violet flame mark on the forehead. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face/priestess_ref.png"
+    ],
+    "reference_sha256": [
+      "8e10e8bb249ca78cc309643c1055c8d8f3bfebf179c9a6b4c48c8a4d4ece6957"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "66e168dbe77d31efa4c51a41196937d8beaed90a9d755eee471e183cfe3daf7f"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "aac0412439c296e3f755293d35be93bb890c9dca74e803f0f58c9cc309264132"
+  }
+}

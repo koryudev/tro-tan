@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "ab06b93767d66f0370d559095acd15018c8e64d2c500ea884364f994791993f2",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: an adult elf woman warrior, calm determined look, clean reddish-brown eyebrows, well-defined ice-grey irises with dark pupils looking straight ahead, fine eyelashes, straight nose with clear nostrils, natural rose lips. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face/frost_ref.png"
+    ],
+    "reference_sha256": [
+      "37822657a1484f1d65b9b15bec3865996388ed7b02f20311b2955181250d0d4a"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "60aa535584dfa0405bd1350c52fc02085aab82e8312a729fb431410ebebbd706"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "d0bf16d29635501a168190e95babda519fe08cdeb5f414aa279a78335ce33b11"
+  }
+}

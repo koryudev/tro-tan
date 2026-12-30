@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "d3ceb86f5b12392796e6a205ca59aea03984a9c8ef2e14b3457331b583ae3c59",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Redesign the outfit of the SAME adult woman in the attached reference: keep her exact face, hair, body proportions, A-pose, framing, camera, scale and pure white background. Full-body character modelling sheet, FRONT VIEW ONLY, one figure, whole body from hair to soles, flat even studio lighting, no cast shadow. Arms straight about 40 degrees from the body, EMPTY HANDS, clear white gap between legs and between arms and torso. High-end dark-fantasy action RPG hero, realistic painterly materials. No parts touching or merging, no cape, no floating ribbons, no loose straps. Glamorous and elegant like a red-carpet evening gown crossed with battle attire: some bare skin but tasteful, not lingerie, no underwear look, bust and hips fully covered, neutral confident pose. No text. Fully original design, not based on any existing game or franchise. New outfit: off-the-shoulder deep plum velvet bodice with a modest sweetheart neckline and gold filigree edge, bare shoulders, collarbones and upper arms, a black choker with a glowing ember gem, sculpted black leather corset with gold filigree, separate fitted plum velvet sleeves from mid upper arm to wrist with gold cuffs, long plum velvet skirt panels at front centre, both sides and back with two high side-front slits showing the bare legs from mid thigh to knee, opaque black fitted shorts beneath, knee-high black heeled boots with gold trim. Both legs read separately.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/priestess/front.png"
+    ],
+    "reference_sha256": [
+      "c33dd1de3bff67aac01747c77c6dfc1e54641ff387ac7f59230e748ceeff051c"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "b091e7fee35a97554b71791f83bf390804ef8b39f8487077c3a8be39e4b3d0be"
+  },
+  "visual_review": "required"
+}

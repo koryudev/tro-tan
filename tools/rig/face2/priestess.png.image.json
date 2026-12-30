@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "8920c335fca93516f2607b2daa38af57ee4a0610416d531d6718bf8b5c0fc7e5",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Restore the attached low-resolution crop to a crisp, highly detailed image of the SAME adult woman character: identical framing, head size, hair outline, face outline, eyes, brows, nose, lips and ornaments at exactly the same pixel positions, so the result overlays the reference one to one. Add sharp irises with small catchlights, clean eyelashes and eyeliner, well-defined lips, fine natural skin texture and fine hair strands. Flat even albedo lighting, no cast shadows. Plain white background. Realistic painterly dark-fantasy game character. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face2/priestess_ref.png"
+    ],
+    "reference_sha256": [
+      "7b3976135da54f9966ededf5b4633e3c136f9b6041c865b5a78ff35e03f8708b"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "cb16777b44ca2e53221f86377b0507bb75012f27130ac8a292e9927888c311b6"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "04c36ac16af9d34965157868486f26e0e8573997ffe100b0f25d015caab65ce5"
+  }
+}

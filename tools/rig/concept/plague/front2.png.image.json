@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "b31b3b84e97d9a43d44b773bec092956637fe6c483540a02599b0c705667a46f",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Full-body character modelling sheet, FRONT VIEW ONLY, one single figure. Orthographic-like camera at waist height, whole body from top of head to soles visible with margin, centered, plain pure white background, flat even studio lighting, no cast shadow, no rim light. Relaxed A-pose: arms straight, held about 40 degrees away from the body, fingers slightly relaxed, EMPTY HANDS, no weapon; feet flat, hip-width apart, clear white gap between the legs and between arms and torso. Realistic adult proportions, about 7.5 heads tall, long legs. High-end dark-fantasy action RPG hero, realistic painterly materials, crisp detail, rich but readable shapes. MOST IMPORTANT for 3D: no parts touching or merging, no floating ribbons, no loose straps, narrow sleeves, no smoke or effects. Fully clothed, neutral confident pose. No text. Fully original design, not based on any existing game or franchise. Character: an elegant sinister plague doctor, tall slender adult. Ivory porcelain beaked mask with thin gold filigree and round dark green glass lenses, black wide-brimmed hat, fitted long black waxed leather coat with short shoulder capelet, green-tinted brass buttons and small brass flasks fixed flat at the belt, coat split in front from the waist and ending at mid-shin so both legs read separately, black gloves, dark trousers, polished boots with brass caps.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "0afe1d8e28fceb7161df803b9dbf619a14e9d2ce84408c9133fd34648f2e23b5"
+  },
+  "visual_review": "required"
+}

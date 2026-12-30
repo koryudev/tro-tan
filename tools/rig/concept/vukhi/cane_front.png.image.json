@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "signature": "b32bc704c996e478b1913275341d4ec34b04cf755595e35885d7e3b86992c9d0",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "A plague doctor's walking cane standing vertically: straight slim black lacquered shaft, a brass raven-skull handle at the TOP with the beak bending to one side toward the viewer, engraved brass collar with a small green glass vial, brass ferrule tip at the bottom. Very slim: about 9 times taller than wide. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "9:16",
+    "size": null,
+    "alpha": false,
+    "references": [],
+    "reference_sha256": []
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 941,
+    "height": 1672,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "4019a446211e2fed33fa3d19c555c12b4968407a67f200c67e0792e3808fce17"
+  },
+  "visual_review": "required"
+}

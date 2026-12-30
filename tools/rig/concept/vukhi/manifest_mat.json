@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "provider": "codex-image-gen",
+ "reasoning_effort": "low",
+ "jobs": [
+  {
+   "output": "tools/rig/concept/vukhi/cane_face.png",
+   "aspect_ratio": "9:16",
+   "references": [
+    "tools/rig/concept/vukhi/cane_front.png"
+   ],
+   "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: FRONT view: the raven skull handle faces the camera head-on, perfectly symmetrical, both eye sockets visible, the beak points straight at the viewer and slightly down (foreshortened). Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise."
+  }
+ ]
+}

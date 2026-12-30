@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "76f5df1fb51dfb52c1ec0ad321f9c964b9e24d2b1a7828a872a16fde7b401ab1",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Re-render this EXACT same static game character from the attached reference from another orthographic camera, for a multi-view 3D reconstruction. Only ONE single full-length REAR view, directly from behind, 180 degrees. No face visible, both arms in the same A-pose as the reference, backs of both boots visible. The camera orbits a fully frozen character: no change in posture or head direction; keep identical shape, proportions, scale, waist and hem heights, colors, materials, ornaments, hair and outfit. Same flat even neutral lighting, pure white background, no cast shadow, no text. Fill the same vertical portrait frame height from top of head to soles, complete figure, no crop. Closed helm, crimson tabard panel also at the back ending above the knee, layered back plate, no cape.",
+    "aspect_ratio": "3:4",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/knight/front2.png"
+    ],
+    "reference_sha256": [
+      "3d4ccd48ae7051b869b7d119cb73e15a425c13aa86a048b79347367a75883f80"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1086,
+    "height": 1448,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "149c7499671f66da935229427d2e8d3baf9a890d551d842fd21750c8547dff38"
+  },
+  "visual_review": "required"
+}

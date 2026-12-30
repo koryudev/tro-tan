@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "c64d7aebbedf1bb95464c6ccb2cae26fc518fdfb5dbba647fa505450f3aef601",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Edit the attached image: it is a flat, unlit orthographic front-view texture render of a game character's face, but the eyes, nose and mouth are blurry and smeared. Repaint ONLY the face so it becomes crisp and high-detail: a dark elf adult man, dusty violet-grey skin, stern look, sharp dark eyebrows under white hair, narrow eyes with bright pale-silver irises and dark pupils, defined straight nose with nostrils, defined closed grey-violet lips, clear jaw and cheekbones. CRITICAL: keep the framing, silhouette, head size, face outline, hair, clothing and the exact pixel positions of both eyes, eyebrows, nose and mouth identical to the reference, so the result overlays the reference one to one. Flat even albedo lighting, no cast shadows, no rim light, no strong highlights, realistic painterly dark-fantasy game texture, natural fine skin detail. Strictly frontal, symmetric gaze straight to the viewer. Same skin tone and same background black areas as the reference. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face/storm_ref.png"
+    ],
+    "reference_sha256": [
+      "c431500c0b746a182e6e99c26e3eb2cbd4f7404ce038fdfc001be16d764c4ae7"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "14ce04f4d6a51c2b666c3925e7f69491031078dfffc3531e1efb211bb1e73b40"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "fd06b40e12af89d0188ebda0885ea40efae181f4612b6510593c784fea1189bc"
+  }
+}

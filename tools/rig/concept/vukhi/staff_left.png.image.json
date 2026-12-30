@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "signature": "b23b595f4f659edb01165f2d3e6508894cbd3f0c1f8cbafec3e36cc8776c7188",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "The EXACT same static object as the attached reference, identical shape, proportions, height, colors and ornaments, rendered from another orthographic camera: side profile, exact 90 degrees, same silhouette. Orthographic product view for a 3D modelling sheet, the object alone, perfectly upright and centred, filling the vertical portrait frame from top to bottom with a small margin, flat even neutral lighting, pure white background, no shadow, no text, no hands. Realistic grim gothic dark-fantasy game prop. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "9:16",
+    "size": null,
+    "alpha": false,
+    "references": [
+      "tools/rig/concept/vukhi/staff_front.png"
+    ],
+    "reference_sha256": [
+      "c1772f8badffca36dfdddcfeb076b6767e8fd0cf658e8829d82789030f4ecf4d"
+    ]
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 941,
+    "height": 1672,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "9428f2bd2fbcbdcf15890130114d98518a3b66750e10512a265bfa61b68f6aa3"
+  },
+  "visual_review": "required"
+}

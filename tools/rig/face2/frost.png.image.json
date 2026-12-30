@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "signature": "59deb9fe09c6e53672f7994514762a9193851dfdb614c4a9909c5e58cd240873",
+  "spec": {
+    "provider": "codex-image-gen",
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "prompt": "Restore the attached low-resolution crop to a crisp, highly detailed image of the SAME adult woman character: identical framing, head size, hair outline, face outline, eyes, brows, nose, lips and ornaments at exactly the same pixel positions, so the result overlays the reference one to one. Add sharp irises with small catchlights, clean eyelashes and eyeliner, well-defined lips, fine natural skin texture and fine hair strands. Flat even albedo lighting, no cast shadows. Plain white background. Realistic painterly dark-fantasy game character. No text. Fully original design, not based on any existing game or franchise.",
+    "aspect_ratio": "1:1",
+    "size": [
+      1024,
+      1024
+    ],
+    "alpha": false,
+    "references": [
+      "tools/rig/face2/frost_ref.png"
+    ],
+    "reference_sha256": [
+      "e7ebb43e25126c5cf520b9dc2745895b8cc44f19d7c1e735486817a9d460db8b"
+    ],
+    "postprocess": {
+      "mode": "cover",
+      "size": [
+        1024,
+        1024
+      ],
+      "jpeg_quality": 92
+    }
+  },
+  "asset": {
+    "format": "PNG",
+    "width": 1024,
+    "height": 1024,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "e1ef8e57a5b8e440edcd2699e30d86a8dd176ba72b9ebafa9eeec727a4ac92b4"
+  },
+  "visual_review": "required",
+  "generated_asset": {
+    "format": "PNG",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGB",
+    "has_alpha": false,
+    "sha256": "da32a82ffb14c61a5bff60577eef0c6b7f3d2419658e3d95ca1e40770faaa633"
+  }
+}
